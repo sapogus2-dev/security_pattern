@@ -1,0 +1,102 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-service-python-deps
+  namespace: pattern-app
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 256Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: data-service-dependency-builder-v1
+  namespace: pattern-app
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: dependency-builder
+        component: data-service
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: s1
+      containers:
+        - name: builder
+          image: python:3.12-slim-bookworm
+          command:
+            - python
+            - -m
+            - pip
+          args:
+            - install
+            - --no-cache-dir
+            - --disable-pip-version-check
+            - --target=/deps
+            - psycopg[binary]==3.2.3
+            - nats-py==2.13.0
+          volumeMounts:
+            - name: dependencies
+              mountPath: /deps
+      volumes:
+        - name: dependencies
+          persistentVolumeClaim:
+            claimName: data-service-python-deps
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: audit-service-python-deps
+  namespace: pattern-observability
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 128Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: audit-service-dependency-builder-v1
+  namespace: pattern-observability
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: dependency-builder
+        component: audit-service
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: s3
+      containers:
+        - name: builder
+          image: python:3.12-slim-bookworm
+          command:
+            - python
+            - -m
+            - pip
+          args:
+            - install
+            - --no-cache-dir
+            - --disable-pip-version-check
+            - --target=/deps
+            - nats-py==2.13.0
+          volumeMounts:
+            - name: dependencies
+              mountPath: /deps
+      volumes:
+        - name: dependencies
+          persistentVolumeClaim:
+            claimName: audit-service-python-deps

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Контур безопасной обработки</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #07111f;
+      --panel: #0d1b2d;
+      --panel-alt: #12243a;
+      --border: #203a55;
+      --text: #e7f0fa;
+      --muted: #8fa6bd;
+      --blue: #4e9cff;
+      --green: #35d07f;
+      --red: #ff6074;
+      --yellow: #f4be4f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 0%, #12345a 0, transparent 34%),
+        var(--background);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+    }
+
+    main {
+      width: min(1480px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 32px 0 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: clamp(25px, 3vw, 40px);
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle, .updated {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card, section {
+      background: linear-gradient(145deg, var(--panel), #0b1727);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, .18);
+    }
+
+    .card { padding: 18px; }
+
+    .card .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .card .value {
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 750;
+    }
+
+    section {
+      padding: 19px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    section h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+
+    .components {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .component {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--panel-alt);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .component.up .dot { background: var(--green); }
+
+    .tables {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 480px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 11px 9px;
+      color: var(--muted);
+      background: var(--panel);
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 11px 9px;
+      border-bottom: 1px solid rgba(32, 58, 85, .65);
+      vertical-align: top;
+    }
+
+    .mono {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .short-id {
+      display: inline-block;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #233750;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .completed, .allowed, .delivered {
+      color: var(--green);
+      background: rgba(53, 208, 127, .12);
+    }
+
+    .failed, .denied {
+      color: var(--red);
+      background: rgba(255, 96, 116, .12);
+    }
+
+    .running, .result_check {
+      color: var(--yellow);
+      background: rgba(244, 190, 79, .12);
+    }
+
+    .error {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      color: #ffd8dd;
+      background: rgba(255, 96, 116, .14);
+      border: 1px solid rgba(255, 96, 116, .4);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 1050px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .tables { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      main { width: min(100% - 20px, 1480px); padding-top: 20px; }
+      header { align-items: flex-start; flex-direction: column; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Контур безопасной обработки</h1>
+      <div class="subtitle">Состояние заданий и событий безопасности</div>
+    </div>
+    <div id="updated" class="updated">Загрузка…</div>
+  </header>
+
+  <div id="error" class="error"></div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">Всего заданий</div>
+      <div id="total" class="value">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Завершено</div>
+      <div id="completed" class="value">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Выполняется</div>
+      <div id="active" class="value">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Ошибки</div>
+      <div id="failed" class="value">—</div>
+    </div>
+    <div class="card">
+      <div class="label">События аудита</div>
+      <div id="events-count" class="value">—</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Компоненты</h2>
+    <div id="components" class="components"></div>
+  </section>
+
+  <div class="tables">
+    <section>
+      <h2>Последние задания</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>Задание</th>
+            <th>Владелец</th>
+            <th>Статус</th>
+            <th>Результат</th>
+            <th>Обновлено</th>
+          </tr>
+          </thead>
+          <tbody id="jobs"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>События безопасности</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>Тип</th>
+            <th>Решение</th>
+            <th>Причина</th>
+            <th>Доставка</th>
+          </tr>
+          </thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const names = {
+    database: "PostgreSQL",
+    data_service: "Data Service",
+    job_controller: "Job Controller",
+    audit_bus: "NATS Audit Bus"
+  };
+
+  function text(id, value) {
+    document.getElementById(id).textContent = value;
+  }
+
+  function badge(value) {
+    const element = document.createElement("span");
+    element.className = "badge " + String(value).toLowerCase();
+    element.textContent = value;
+    return element;
+  }
+
+  function cell(row, value, className = "") {
+    const td = document.createElement("td");
+    td.textContent = value;
+    if (className) td.className = className;
+    row.appendChild(td);
+    return td;
+  }
+
+  function render(data) {
+    const statuses = data.statuses || {};
+    const active =
+      (statuses.received || 0) +
+      (statuses.checking || 0) +
+      (statuses.admitted || 0) +
+      (statuses.running || 0) +
+      (statuses.result_check || 0);
+
+    text("total", data.total_jobs || 0);
+    text("completed", statuses.completed || 0);
+    text("active", active);
+    text("failed", statuses.failed || 0);
+    text("events-count", data.events.length);
+
+    const components = document.getElementById("components");
+    components.replaceChildren();
+
+    for (const [name, up] of Object.entries(data.components)) {
+      const item = document.createElement("div");
+      item.className = "component " + (up ? "up" : "down");
+
+      const dot = document.createElement("span");
+      dot.className = "dot";
+
+      const label = document.createElement("span");
+      label.textContent = (names[name] || name) + (up ? " — работает" : " — недоступен");
+
+      item.append(dot, label);
+      components.appendChild(item);
+    }
+
+    const jobs = document.getElementById("jobs");
+    jobs.replaceChildren();
+
+    for (const job of data.jobs) {
+      const row = document.createElement("tr");
+      const idCell = cell(row, job.job_id, "mono short-id");
+      idCell.title = job.job_id;
+      cell(row, job.owner_id);
+      const statusCell = document.createElement("td");
+      statusCell.appendChild(badge(job.status));
+      row.appendChild(statusCell);
+      cell(row, job.has_result ? "сохранён" : "—");
+      cell(row, new Date(job.updated_at).toLocaleString("ru-RU"));
+      jobs.appendChild(row);
+    }
+
+    const events = document.getElementById("events");
+    events.replaceChildren();
+
+    for (const event of data.events) {
+      const payload = event.payload || {};
+      const row = document.createElement("tr");
+      cell(row, event.event_type);
+
+      const decisionCell = document.createElement("td");
+      decisionCell.appendChild(badge(payload.decision || "—"));
+      row.appendChild(decisionCell);
+
+      cell(row, payload.reason || "—");
+
+      const deliveryCell = document.createElement("td");
+      deliveryCell.appendChild(
+        badge(event.delivered ? "delivered" : "pending")
+      );
+      row.appendChild(deliveryCell);
+      events.appendChild(row);
+    }
+
+    text("updated", "Обновлено: " + new Date().toLocaleString("ru-RU"));
+    document.getElementById("error").style.display = "none";
+  }
+
+  async function refresh() {
+    try {
+      const response = await fetch("/api/state", {cache: "no-store"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      render(await response.json());
+    } catch (error) {
+      const element = document.getElementById("error");
+      element.textContent = "Не удалось обновить данные: " + error.message;
+      element.style.display = "block";
+    }
+  }
+
+  refresh();
+  setInterval(refresh, 5000);
+</script>
+</body>
+</html>

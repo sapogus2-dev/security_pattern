@@ -1,0 +1,11 @@
+NAMESPACE               NAME                                              READY   STATUS      RESTARTS        AGE     IP           NODE   NOMINATED NODE   READINESS GATES
+kube-system             coredns-7cfb7bc9c7-hwmf4                          1/1     Running     1 (5h14m ago)   6h25m   10.42.2.20   s3     <none>           <none>
+kube-system             local-path-provisioner-77b9867795-zjmgd           1/1     Running     1 (51m ago)     6h25m   10.42.1.8    s2     <none>           <none>
+kube-system             metrics-server-6dc596dfb8-mzb6j                   1/1     Running     1 (5h14m ago)   6h25m   10.42.2.19   s3     <none>           <none>
+pattern-app             data-service-5c96c68b55-gz47z                     2/2     Running     0               41m     10.42.0.12   s1     <none>           <none>
+pattern-app             job-controller-586b64548b-4m9rs                   1/1     Running     0               27m     10.42.0.13   s1     <none>           <none>
+pattern-data            db1-s2-0                                          1/1     Running     1 (51m ago)     6h57m   10.42.1.7    s2     <none>           <none>
+pattern-exec            exec-68d4654e-9cc4-4164-be99-999ab933adce-54qpk   0/1     Completed   0               2m13s   10.42.0.17   s1     <none>           <none>
+pattern-exec            exec-ef9dd2c5-5585-408e-8bb6-fb61b0db89a8-fzrxr   0/1     Completed   0               9m31s   10.42.0.15   s1     <none>           <none>
+pattern-observability   audit-bus-s3-0                                    1/1     Running     1 (5h14m ago)   5h36m   10.42.2.18   s3     <none>           <none>
+pattern-observability   audit-service-6cb89ffdc6-g64nb                    1/1     Running     1 (51m ago)     5h29m   10.42.2.21   s3     <none>           <none>

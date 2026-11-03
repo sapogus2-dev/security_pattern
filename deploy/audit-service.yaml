@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: audit-journal
+  namespace: pattern-observability
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audit-service
+  namespace: pattern-observability
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: audit-service
+  template:
+    metadata:
+      labels:
+        app: audit-service
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: s3
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: audit
+          image: python:3.12-slim-bookworm
+          command: ["python", "-u", "/app/main.py"]
+          env:
+            - name: NATS_URL
+              value: nats://audit-bus:4222
+            - name: PYTHONPATH
+              value: /deps
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+          envFrom:
+            - secretRef:
+                name: audit-reader-auth
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
+          volumeMounts:
+            - name: code
+              mountPath: /app
+              readOnly: true
+            - name: dependencies
+              mountPath: /deps
+              readOnly: true
+            - name: journal
+              mountPath: /data
+            - name: temporary
+              mountPath: /tmp
+      volumes:
+        - name: code
+          configMap:
+            name: audit-service-code
+        - name: dependencies
+          persistentVolumeClaim:
+            claimName: audit-service-python-deps
+        - name: temporary
+          emptyDir: {}
+        - name: journal
+          persistentVolumeClaim:
+            claimName: audit-journal

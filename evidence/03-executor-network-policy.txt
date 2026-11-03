@@ -1,0 +1,21 @@
+Name:         isolated-executor-network
+Namespace:    pattern-exec
+Created on:   2026-11-01 22:31:17 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=isolated-executor
+  Allowing ingress traffic:
+    <none> (Selected pods are isolated for ingress connectivity)
+  Allowing egress traffic:
+    To Port: 53/UDP
+    To Port: 53/TCP
+    To:
+      NamespaceSelector: kubernetes.io/metadata.name=kube-system
+      PodSelector: k8s-app=kube-dns
+    ----------
+    To Port: 8080/TCP
+    To:
+      NamespaceSelector: kubernetes.io/metadata.name=pattern-app
+      PodSelector: app=data-service
+  Policy Types: Ingress, Egress

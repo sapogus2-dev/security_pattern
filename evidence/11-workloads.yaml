@@ -1,0 +1,1844 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/6xVUXPbNgz+Kzs8S7GVpI2ruz10cbb22nq+OulLz9ejKcjiTBEcCTnRcv7vO0i2Y7dJ2u72JJEEwA8f8IH3oLz5hCEacpCD8j4O1hkksDKugBzG6C21NTqGBGpkVShWkN+Dco5YsSEXZUmLv1BzRD4Jhk60YrZ4YmhgJAgkT57TrcOQLtcryGF1Fg9O1lnyyzvjil9fFwW574ZwqkbIQVPAwsUfMo9eafFZNQtMYxsZa9gkYNUCbZfUahRT5f3OpI8rv8EhY5Ro22svKeB4Mnvm2krFCnJYaDwdnZ2+Go2y7OL8TA3PRi/V4kU2LE/LlxdYXpyfng/1iwsB8k1Kz4COHrVADrg2Uss3JjKF9r2pDUM+TCCiRc0UxKhWrKv3z6W5kZAcFOOy7cKStcYtb3yhGPsQdzdOrZWxamER8myTALdekH08spV9rL3d+R200LNEbw6S0uRYGYchQv75HlRYyg+kmlwJCQyQ9WDL0kAqURqLME/A1GopiIJyusIwqE0IYpZujXffPDvJzk8uYOsxbaydkjW6hRzelhPiacDYS8CaNTqMcRpo0SVUKmObgNdVwFiRLSA/S6Bi9n8gy7lXLHUfVKgsV5CAp8CQj4YjKYqusKvxm+vrqVBlnGGj7BitameoyRUR8pfDBDwGQ8V+KxPnRmuM8eDmLAE2NVLDD4aP9ZFA6KncMzvtUL0421tvLQMxabKQw81YEH7HJWXtj92uLx91e5UdONbIwej4iOM8gYCqMP+JcvFsHxjPRtmPMv4t4ac/wXfASE3Q2LW2FQXGvvVrCtJS2cXwg4HO8O8GY3+qfSNHw2HdDdqtaW8pUkDdBMPtJTnGuy5NZS3dToNZG4tLvIpa2W4eQ14qGzEBrbxaGGvY9FBUUYhsJlfXX357Oxl/mV19/PT28kqUUgTycqashfmmJ/1PZ9uPRPy7sbgdNDmHBjcJrMk2NX6gxm37qJbf6Zb3AznCQfe50izT3hMebtjFfDrGQDeRqT4I1a3T70ScS/MULu6VPMZSNVZE7KjA2cE8PB7pFCEHa1xzJzXywVBHvFUxTnoAPRuptk1kDKkOho1WFqRMYW00vtZakpl8LTwmi2H3aH6+hxUKsMutf/fQxS6FBMiLpeCDqzsjTSIcYVmiZshhQjNdYdFYybwPI1mlgSyeHOcjygtkU2+Vw8cjzwWaJ0vLduaFx0tyMv7Nrr7dqJ799BNSq7vZCm97pWwveNeBPYZYUeSuuAncVuhuXFRsYmn6twXGNCHe5ys8/O94dquvuPuH3FOgdnheu/ZWtR2HfSvuJ2tplh+UFziGsT6q+O6RSnbDar8j2fVGEyrwDUl99lYPW3LdV3N984TWttP3Ac2xX7qXF3npTGX3Mn9Ob5v5ZrPZ/BsAAP//4tDbQz8KAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: coredns
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    generation: 1
+    labels:
+      k8s-app: kube-dns
+      kubernetes.io/name: CoreDNS
+      objectset.rio.cattle.io/hash: bce283298811743a0386ab510f2f67ef74240c57
+    name: coredns
+    namespace: kube-system
+    resourceVersion: "7885"
+    uid: 693535a6-5b25-4ce4-8db1-c883200c051b
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 0
+    selector:
+      matchLabels:
+        k8s-app: kube-dns
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 1
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          k8s-app: kube-dns
+      spec:
+        containers:
+        - args:
+          - -conf
+          - /etc/coredns/Corefile
+          image: rancher/mirrored-coredns-coredns:1.14.7
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: coredns
+          ports:
+          - containerPort: 53
+            name: dns
+            protocol: UDP
+          - containerPort: 53
+            name: dns-tcp
+            protocol: TCP
+          - containerPort: 9153
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /ready
+              port: 8181
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 170Mi
+            requests:
+              cpu: 100m
+              memory: 70Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+              - NET_BIND_SERVICE
+              drop:
+              - all
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/coredns
+            name: config-volume
+            readOnly: true
+          - mountPath: /etc/coredns/custom
+            name: custom-config-volume
+            readOnly: true
+        dnsPolicy: Default
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-cluster-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: coredns
+        serviceAccountName: coredns
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Exists
+        topologySpreadConstraints:
+        - labelSelector:
+            matchLabels:
+              k8s-app: kube-dns
+          maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+        - labelSelector:
+            matchLabels:
+              k8s-app: kube-dns
+          maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+        volumes:
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: Corefile
+              path: Corefile
+            - key: NodeHosts
+              path: NodeHosts
+            name: coredns
+          name: config-volume
+        - configMap:
+            defaultMode: 420
+            name: coredns-custom
+            optional: true
+          name: custom-config-volume
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-01T14:19:21Z"
+      lastUpdateTime: "2026-11-01T14:19:21Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-11-01T14:19:21Z"
+      lastUpdateTime: "2026-11-01T14:19:38Z"
+      message: ReplicaSet "coredns-7cfb7bc9c7" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/5RU4U/7NhD9V6b7nKTtCl0VaR8qYNo0KBWIfUHVdHUuraljW/Y1I6ryv0/XpFA0Cvt9Shzfvbz37tl7QK//ohC1s5ADeh8H9QgS2GpbQA7X5I1rKrIMCVTEWCAj5HtAax0ja2ejLN3qhRRH4ixolylkNpRpN9ACAsnZffePpZCu6y3ksB3Hk516lPz0p7bFr7OicPZbCIsVQQ7GKTRpZBdwTf+rKXpU0rndrSiNTWSqoE3A4IrMl9I2GDeQw2g6LseXanJZlis1Hk4uJsNxeTEuR5fTYTFVkyn+XOCquBDQDyQ98ib1wdVazKcA3f4ZPtGTEjaBuvrftYhsbnWlGfJhApEMKXZBiipktbl9U4Den/9rK+AckGndHH7gjNF2/eQLZOrAXp8s1qgNrgxBPmoT4MYLx4cPtfKdKm+OfSdpMT/ApReqnGXUlkKE/FmWVYUSyefz9kXGIDlNU+VsqdeQwIBYDbpV/8heorOwTIBsfUDuh7K4v/57Pru7eVzMrm4ggRrNjn4LrhIypSZTPFD59r5AluEfNWbvk2vbdpmAriR/OQS0akNh8DnnvB5mw2z8C/QNi50xC2e0aiCHP8q540Wg2B2+77JTO7Or6M7tLHeOVfLa8zy14R2r+5B2ndAuhbh1BT2eREliGCwxxcOxiUJB292rTNsH7YLm5spgjPMOs0tsKjCpCpq1QiOjoVBrRTOlhNX8Ky1pX5tiVwwJsDMUjpfN8x62JAZd9fCHCyLeW9PIgfdSKdzh5lVHjtAme6CyJMWQw9w9qg0VOyOXQwdzoBqcoeyjVglgcCb1Bi19jrw82n7MqPh5h16M+++8+lC25/1v2/bfAAAA//8Fi9H0kQUAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: local-storage
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    generation: 1
+    labels:
+      objectset.rio.cattle.io/hash: 183f35c65ffbc3064603f43f1580d8c68a2dabd4
+    name: local-path-provisioner
+    namespace: kube-system
+    resourceVersion: "7958"
+    uid: d50696f4-f8db-4903-a09a-e6e8407b6a0c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 0
+    selector:
+      matchLabels:
+        app: local-path-provisioner
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 1
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: local-path-provisioner
+      spec:
+        containers:
+        - command:
+          - local-path-provisioner
+          - start
+          - --config
+          - /etc/config/config.json
+          env:
+          - name: POD_NAMESPACE
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+          image: rancher/local-path-provisioner:v0.0.37
+          imagePullPolicy: IfNotPresent
+          name: local-path-provisioner
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/config/
+            name: config-volume
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: local-path-provisioner-service-account
+        serviceAccountName: local-path-provisioner-service-account
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Exists
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: local-path-config
+          name: config-volume
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-01T14:19:21Z"
+      lastUpdateTime: "2026-11-01T14:19:21Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-11-01T14:19:21Z"
+      lastUpdateTime: "2026-11-01T14:19:33Z"
+      message: ReplicaSet "local-path-provisioner-77b9867795" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/5xVYW8aORD9K6f5vJvsEkialfiACFeqS1NU6J1OVYSMdwAfXtvnmaXhIv77aXaTlFxD0+sXtNjj5zfvjWfuQQXzO0Yy3kEBKgQ63eaQwMa4Egq4wmD9rkLHkECFrErFCop7UM55Vmy8I/nrF3+hZkI+icafaMVs8cT4UyMgkBzd918cxnS13UABmzM62NnmyS+/GVf2B2Xp3asQTlUIhVCMRlNKGLcY0/KQ/usAFJQWlE29wJR2xFjBPgGrFmibNDdvKFUhfHPRd9DXitZQAOYZdro9zM+we64uOj19WZZl2V1e4qJzdrnMuxcXF91lKfe9mAu060coUkAtBCNujXg5NsQ+7q5NZRiKLAFCi5p9lKBKsV5fv57UXoA5KsbVrgH31hq3+hRKxdgC3X1yaquMVQuLUOT7BHgXhN/HZ7GyjlWwj+cOCukHxD0qyUHi2jtWxmEkKD7fg4or+YA01Rg5LU3sn3IVIIE0JdR1xDT4yP086/SyZlUEtchpiLjEGLFMVVlGJEolI+q/c4zRKftukozunj7HnrjhdghRE6bOl5gSK66puakJaOmnEcnbWt5OP+9Rs8OWUm3CGmNKtWGk/ux6Oh8Nr8Yj+Z0O5n+8m43ng9F03umdz98O38+n48HZm27yNe7jD0X9By3vvHmM6/TOj6EdjTpAG44Hw/Ggk80nH67/zM+y3ktg3wTBbQKmUitxNyqn1xhPKxOjFwee211ss5PLE3HLmi06JJpEv2gKaqmMrSPO1hFp7W0JxVkCa+bwFln2g2J5hKdy8B9IoHGkaCJEf9JrbOprPJtNplJWxhk2yl6hVbspau9KguI8SyBgNL58WsrladVaI9HB5XkCbCr0NX8N/M67FjZt2T5V8aQh2FTn07lHtiF69tpbKGA2nMD+NoGIqjQ/pYic3P28JN8q0vkfgshDqKNGalvX3zUSN9861FBAnmVVM3YqH3dQwEX23rRNSV6w4d3QO8a7Jh9lrf8yiWZrLK5wRFrZZjpBsVSWsJXog7O7j97zr8biQ+8sONayW7sB3Xgnu8/WPhFGMSLL9glsva0rfO9r9+BXJZ+TBynb/vJgFldBug7sb8Uf6QbTgw4snSI6ZKRmABEUYI2r70TnEI1vkrOK6KZFa8m2TUVHw0YrKyZh3BqNA62Fx82R8mJvMT6O6s/3sEERc/gA04xXEmVkiAWJFI4wujNixj65B1wuUUtx3PipXmNZW+l3LUxDKXqLJ89zkkqO3qbBKocvI98+CtrSwirw7sqIPvuXZNzv9/8GAAD//16qvX+uCAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: metrics-server-deployment
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    generation: 1
+    labels:
+      k8s-app: metrics-server
+      objectset.rio.cattle.io/hash: e10e245e13e46a725c9dddd4f9eb239f147774fd
+    name: metrics-server
+    namespace: kube-system
+    resourceVersion: "7921"
+    uid: 5de5e1c0-00cc-4b7d-9d86-33217a9152dd
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 0
+    selector:
+      matchLabels:
+        k8s-app: metrics-server
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 1
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          k8s-app: metrics-server
+        name: metrics-server
+      spec:
+        containers:
+        - args:
+          - --cert-dir=/tmp
+          - --secure-port=10250
+          - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+          - --kubelet-use-node-status-port
+          - --metric-resolution=15s
+          - --tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305
+          image: rancher/mirrored-metrics-server:v0.9.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /livez
+              port: https
+              scheme: HTTPS
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: metrics-server
+          ports:
+          - containerPort: 10250
+            name: https
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /readyz
+              port: https
+              scheme: HTTPS
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 100m
+              memory: 70Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp-dir
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: metrics-server
+        serviceAccountName: metrics-server
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Exists
+        volumes:
+        - emptyDir: {}
+          name: tmp-dir
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-01T14:19:21Z"
+      lastUpdateTime: "2026-11-01T14:19:21Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-11-01T14:19:21Z"
+      lastUpdateTime: "2026-11-01T14:19:50Z"
+      message: ReplicaSet "metrics-server-6dc596dfb8" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "3"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"data-service","namespace":"pattern-app"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"data-service"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"data-service"}},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["python","-u","/app/main.py"],"env":[{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"}],"envFrom":[{"secretRef":{"name":"data-service-db"}},{"secretRef":{"name":"data-api-auth"}}],"image":"python:3.12-slim-bookworm","name":"api","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":5,"periodSeconds":10,"timeoutSeconds":8},"resources":{"limits":{"cpu":"300m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true}]},{"command":["python","-u","/app/outbox.py"],"env":[{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"},{"name":"NATS_URL","value":"nats://audit-bus.pattern-observability.svc.cluster.local:4222"}],"envFrom":[{"secretRef":{"name":"data-service-db"}},{"secretRef":{"name":"audit-publisher-auth"}}],"image":"python:3.12-slim-bookworm","name":"outbox","resources":{"limits":{"cpu":"250m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true}]}],"initContainers":[{"args":["install","--no-cache-dir","--disable-pip-version-check","--target=/deps","psycopg[binary]==3.2.3","nats-py==2.13.0"],"command":["python","-m","pip"],"env":[{"name":"HOME","value":"/tmp"}],"image":"python:3.12-slim-bookworm","name":"install-dependencies","resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/deps","name":"dependencies"},{"mountPath":"/tmp","name":"temporary"}]}],"nodeSelector":{"kubernetes.io/hostname":"s1"},"securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"volumes":[{"configMap":{"name":"data-service-code"},"name":"code"},{"emptyDir":{},"name":"dependencies"},{"emptyDir":{},"name":"temporary"}]}}}}
+    creationTimestamp: "2026-11-01T17:14:24Z"
+    generation: 3
+    name: data-service
+    namespace: pattern-app
+    resourceVersion: "8463"
+    uid: 6d3b3fe8-7ef6-4c56-a416-47c13f20a85c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: data-service
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-11-01T21:54:54Z"
+        labels:
+          app: data-service
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - command:
+          - python
+          - -u
+          - /app/main.py
+          env:
+          - name: PYTHONPATH
+            value: /deps
+          - name: PYTHONDONTWRITEBYTECODE
+            value: "1"
+          envFrom:
+          - secretRef:
+              name: data-service-db
+          - secretRef:
+              name: data-api-auth
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 8
+          resources:
+            limits:
+              cpu: 300m
+              memory: 192Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app
+            name: code
+            readOnly: true
+          - mountPath: /deps
+            name: dependencies
+            readOnly: true
+        - command:
+          - python
+          - -u
+          - /app/outbox.py
+          env:
+          - name: PYTHONPATH
+            value: /deps
+          - name: PYTHONDONTWRITEBYTECODE
+            value: "1"
+          - name: NATS_URL
+            value: nats://audit-bus.pattern-observability.svc.cluster.local:4222
+          envFrom:
+          - secretRef:
+              name: data-service-db
+          - secretRef:
+              name: audit-publisher-auth
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: outbox
+          resources:
+            limits:
+              cpu: 250m
+              memory: 192Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app
+            name: code
+            readOnly: true
+          - mountPath: /deps
+            name: dependencies
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - args:
+          - install
+          - --no-cache-dir
+          - --disable-pip-version-check
+          - --target=/deps
+          - psycopg[binary]==3.2.3
+          - nats-py==2.13.0
+          command:
+          - python
+          - -m
+          - pip
+          env:
+          - name: HOME
+            value: /tmp
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: install-dependencies
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /deps
+            name: dependencies
+          - mountPath: /tmp
+            name: temporary
+        nodeSelector:
+          kubernetes.io/hostname: s1
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: data-service-code
+          name: code
+        - emptyDir: {}
+          name: dependencies
+        - emptyDir: {}
+          name: temporary
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-01T21:55:56Z"
+      lastUpdateTime: "2026-11-01T21:55:56Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-11-01T17:14:24Z"
+      lastUpdateTime: "2026-11-01T21:55:56Z"
+      message: ReplicaSet "data-service-5c96c68b55" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 3
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"job-controller","namespace":"pattern-app"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"job-controller"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"job-controller"}},"spec":{"containers":[{"command":["python","-u","/app/main.py"],"env":[{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"},{"name":"HOME","value":"/tmp"}],"envFrom":[{"secretRef":{"name":"job-controller-db"}},{"secretRef":{"name":"job-api-auth"}}],"image":"python:3.12-slim-bookworm","livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":20,"periodSeconds":20,"timeoutSeconds":8},"name":"controller","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":5,"periodSeconds":10,"timeoutSeconds":8},"resources":{"limits":{"cpu":"300m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true},{"mountPath":"/tmp","name":"temporary"}]}],"initContainers":[{"args":["install","--no-cache-dir","--disable-pip-version-check","--target=/deps","psycopg[binary]==3.2.3"],"command":["python","-m","pip"],"env":[{"name":"HOME","value":"/tmp"}],"image":"python:3.12-slim-bookworm","name":"install-dependencies","resources":{"limits":{"cpu":"300m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/deps","name":"dependencies"},{"mountPath":"/tmp","name":"temporary"}]}],"nodeSelector":{"kubernetes.io/hostname":"s1"},"securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"serviceAccountName":"job-controller","volumes":[{"configMap":{"name":"job-controller-code"},"name":"code"},{"emptyDir":{},"name":"dependencies"},{"emptyDir":{},"name":"temporary"}]}}}}
+    creationTimestamp: "2026-11-01T22:09:40Z"
+    generation: 1
+    name: job-controller
+    namespace: pattern-app
+    resourceVersion: "9036"
+    uid: 14604291-e84c-4b98-9ebd-edd84ef4d12e
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: job-controller
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        labels:
+          app: job-controller
+      spec:
+        containers:
+        - command:
+          - python
+          - -u
+          - /app/main.py
+          env:
+          - name: PYTHONPATH
+            value: /deps
+          - name: PYTHONDONTWRITEBYTECODE
+            value: "1"
+          - name: HOME
+            value: /tmp
+          envFrom:
+          - secretRef:
+              name: job-controller-db
+          - secretRef:
+              name: job-api-auth
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 8
+          name: controller
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 8
+          resources:
+            limits:
+              cpu: 300m
+              memory: 192Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app
+            name: code
+            readOnly: true
+          - mountPath: /deps
+            name: dependencies
+            readOnly: true
+          - mountPath: /tmp
+            name: temporary
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - args:
+          - install
+          - --no-cache-dir
+          - --disable-pip-version-check
+          - --target=/deps
+          - psycopg[binary]==3.2.3
+          command:
+          - python
+          - -m
+          - pip
+          env:
+          - name: HOME
+            value: /tmp
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: install-dependencies
+          resources:
+            limits:
+              cpu: 300m
+              memory: 192Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /deps
+            name: dependencies
+          - mountPath: /tmp
+            name: temporary
+        nodeSelector:
+          kubernetes.io/hostname: s1
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+        serviceAccount: job-controller
+        serviceAccountName: job-controller
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: job-controller-code
+          name: code
+        - emptyDir: {}
+          name: dependencies
+        - emptyDir: {}
+          name: temporary
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-01T22:10:23Z"
+      lastUpdateTime: "2026-11-01T22:10:23Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-11-01T22:09:40Z"
+      lastUpdateTime: "2026-11-01T22:10:23Z"
+      message: ReplicaSet "job-controller-586b64548b" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"audit-service","namespace":"pattern-observability"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"audit-service"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"audit-service"}},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["python","-u","/app/main.py"],"env":[{"name":"NATS_URL","value":"nats://audit-bus:4222"},{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"}],"envFrom":[{"secretRef":{"name":"audit-reader-auth"}}],"image":"python:3.12-slim-bookworm","name":"audit","resources":{"limits":{"cpu":"250m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true},{"mountPath":"/data","name":"journal"},{"mountPath":"/tmp","name":"temporary"}]}],"initContainers":[{"args":["install","--no-cache-dir","--disable-pip-version-check","--target=/deps","nats-py==2.13.0"],"command":["python","-m","pip"],"env":[{"name":"HOME","value":"/tmp"}],"image":"python:3.12-slim-bookworm","name":"install-dependencies","resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/deps","name":"dependencies"},{"mountPath":"/tmp","name":"temporary"}]}],"nodeSelector":{"kubernetes.io/hostname":"s3"},"securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"volumes":[{"configMap":{"name":"audit-service-code"},"name":"code"},{"emptyDir":{},"name":"dependencies"},{"emptyDir":{},"name":"temporary"},{"name":"journal","persistentVolumeClaim":{"claimName":"audit-journal"}}]}}}}
+    creationTimestamp: "2026-11-01T17:04:31Z"
+    generation: 2
+    name: audit-service
+    namespace: pattern-observability
+    resourceVersion: "7908"
+    uid: 9f9a010e-2750-413e-bc8d-179ffb1deec1
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: audit-service
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-11-01T17:06:55Z"
+        labels:
+          app: audit-service
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - command:
+          - python
+          - -u
+          - /app/main.py
+          env:
+          - name: NATS_URL
+            value: nats://audit-bus:4222
+          - name: PYTHONPATH
+            value: /deps
+          - name: PYTHONDONTWRITEBYTECODE
+            value: "1"
+          envFrom:
+          - secretRef:
+              name: audit-reader-auth
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: audit
+          resources:
+            limits:
+              cpu: 250m
+              memory: 192Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app
+            name: code
+            readOnly: true
+          - mountPath: /deps
+            name: dependencies
+            readOnly: true
+          - mountPath: /data
+            name: journal
+          - mountPath: /tmp
+            name: temporary
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - args:
+          - install
+          - --no-cache-dir
+          - --disable-pip-version-check
+          - --target=/deps
+          - nats-py==2.13.0
+          command:
+          - python
+          - -m
+          - pip
+          env:
+          - name: HOME
+            value: /tmp
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: install-dependencies
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /deps
+            name: dependencies
+          - mountPath: /tmp
+            name: temporary
+        nodeSelector:
+          kubernetes.io/hostname: s3
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: audit-service-code
+          name: code
+        - emptyDir: {}
+          name: dependencies
+        - emptyDir: {}
+          name: temporary
+        - name: journal
+          persistentVolumeClaim:
+            claimName: audit-journal
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-01T17:04:31Z"
+      lastUpdateTime: "2026-11-01T17:07:31Z"
+      message: ReplicaSet "audit-service-6cb89ffdc6" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-11-01T21:45:57Z"
+      lastUpdateTime: "2026-11-01T21:45:57Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"job-monitor","namespace":"pattern-observability"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"job-monitor"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"job-monitor"}},"spec":{"containers":[{"command":["python","-u","/app/main.py"],"env":[{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"},{"name":"HOME","value":"/tmp"}],"envFrom":[{"secretRef":{"name":"job-monitor-db"}}],"image":"python:3.12-slim-bookworm","name":"monitor","resources":{"limits":{"cpu":"200m","memory":"192Mi"},"requests":{"cpu":"25m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true},{"mountPath":"/tmp","name":"temporary"}]}],"initContainers":[{"args":["install","--no-cache-dir","--disable-pip-version-check","--target=/deps","psycopg[binary]==3.2.3"],"command":["python","-m","pip"],"env":[{"name":"HOME","value":"/tmp"}],"image":"python:3.12-slim-bookworm","name":"install-dependencies","resources":{"limits":{"cpu":"250m","memory":"192Mi"},"requests":{"cpu":"25m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/deps","name":"dependencies"},{"mountPath":"/tmp","name":"temporary"}]}],"nodeSelector":{"kubernetes.io/hostname":"s3"},"securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"serviceAccountName":"job-monitor","volumes":[{"configMap":{"name":"job-monitor-code"},"name":"code"},{"emptyDir":{},"name":"dependencies"},{"emptyDir":{},"name":"temporary"}]}}}}
+    creationTimestamp: "2026-11-01T22:41:59Z"
+    generation: 1
+    name: job-monitor
+    namespace: pattern-observability
+    resourceVersion: "10322"
+    uid: fdbf2f0a-c4c7-4fe5-aefb-7d58091f9747
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: job-monitor
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        labels:
+          app: job-monitor
+      spec:
+        containers:
+        - command:
+          - python
+          - -u
+          - /app/main.py
+          env:
+          - name: PYTHONPATH
+            value: /deps
+          - name: PYTHONDONTWRITEBYTECODE
+            value: "1"
+          - name: HOME
+            value: /tmp
+          envFrom:
+          - secretRef:
+              name: job-monitor-db
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: monitor
+          resources:
+            limits:
+              cpu: 200m
+              memory: 192Mi
+            requests:
+              cpu: 25m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app
+            name: code
+            readOnly: true
+          - mountPath: /deps
+            name: dependencies
+            readOnly: true
+          - mountPath: /tmp
+            name: temporary
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - args:
+          - install
+          - --no-cache-dir
+          - --disable-pip-version-check
+          - --target=/deps
+          - psycopg[binary]==3.2.3
+          command:
+          - python
+          - -m
+          - pip
+          env:
+          - name: HOME
+            value: /tmp
+          image: python:3.12-slim-bookworm
+          imagePullPolicy: IfNotPresent
+          name: install-dependencies
+          resources:
+            limits:
+              cpu: 250m
+              memory: 192Mi
+            requests:
+              cpu: 25m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /deps
+            name: dependencies
+          - mountPath: /tmp
+            name: temporary
+        nodeSelector:
+          kubernetes.io/hostname: s3
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+        serviceAccount: job-monitor
+        serviceAccountName: job-monitor
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: job-monitor-code
+          name: code
+        - emptyDir: {}
+          name: dependencies
+        - emptyDir: {}
+          name: temporary
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-01T22:42:25Z"
+      lastUpdateTime: "2026-11-01T22:42:25Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-11-01T22:41:59Z"
+      lastUpdateTime: "2026-11-01T22:42:25Z"
+      message: ReplicaSet "job-monitor-c89f6f668" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"db1","namespace":"pattern-data"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"db1"}},"serviceName":"db1","template":{"metadata":{"labels":{"app":"db1"}},"spec":{"containers":[{"env":[{"name":"POSTGRES_DB","value":"security_pattern"},{"name":"POSTGRES_USER","value":"pattern_admin"},{"name":"POSTGRES_PASSWORD","valueFrom":{"secretKeyRef":{"key":"POSTGRES_PASSWORD","name":"db1-credentials"}}},{"name":"PGDATA","value":"/var/lib/postgresql/data/pgdata"}],"image":"postgres:16-bookworm","livenessProbe":{"exec":{"command":["pg_isready","-U","pattern_admin","-d","security_pattern"]},"initialDelaySeconds":30,"periodSeconds":10},"name":"postgresql","ports":[{"containerPort":5432,"name":"postgresql"}],"readinessProbe":{"exec":{"command":["pg_isready","-U","pattern_admin","-d","security_pattern"]},"initialDelaySeconds":10,"periodSeconds":5},"resources":{"limits":{"cpu":"500m","memory":"768Mi"},"requests":{"cpu":"100m","memory":"256Mi"}},"volumeMounts":[{"mountPath":"/var/lib/postgresql/data","name":"db1-data"}]}],"nodeSelector":{"pattern-role":"data"}}},"volumeClaimTemplates":[{"metadata":{"name":"db1-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"5Gi"}},"storageClassName":"local-path"}}]}}
+    creationTimestamp: "2026-11-01T15:12:31Z"
+    generation: 2
+    name: db1
+    namespace: pattern-data
+    resourceVersion: "3424"
+    uid: d1c5036f-b2dc-4429-827c-7d90a4c284a2
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 0
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: db1
+    serviceName: db1
+    template:
+      metadata:
+        labels:
+          app: db1
+      spec:
+        containers:
+        - env:
+          - name: POSTGRES_DB
+            value: security_pattern
+          - name: POSTGRES_USER
+            value: pattern_admin
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: db1-credentials
+          - name: PGDATA
+            value: /var/lib/postgresql/data/pgdata
+          image: postgres:16-bookworm
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            exec:
+              command:
+              - pg_isready
+              - -U
+              - pattern_admin
+              - -d
+              - security_pattern
+            failureThreshold: 3
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: postgresql
+          ports:
+          - containerPort: 5432
+            name: postgresql
+            protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+              - pg_isready
+              - -U
+              - pattern_admin
+              - -d
+              - security_pattern
+            failureThreshold: 3
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 768Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/postgresql/data
+            name: db1-data
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          pattern-role: data
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: db1-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+        storageClassName: local-path
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 0
+    collisionCount: 0
+    currentRevision: db1-7b6f9cdbf7
+    observedGeneration: 2
+    replicas: 0
+    updateRevision: db1-7b6f9cdbf7
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"db1-s2","namespace":"pattern-data"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"db1-s2"}},"serviceName":"db1-s2","template":{"metadata":{"labels":{"app":"db1-s2"}},"spec":{"containers":[{"env":[{"name":"POSTGRES_DB","value":"security_pattern"},{"name":"POSTGRES_USER","value":"pattern_admin"},{"name":"POSTGRES_PASSWORD","valueFrom":{"secretKeyRef":{"key":"POSTGRES_PASSWORD","name":"db1-credentials"}}},{"name":"PGDATA","value":"/var/lib/postgresql/data/pgdata"}],"image":"postgres:16-bookworm","name":"postgresql","ports":[{"containerPort":5432}],"readinessProbe":{"exec":{"command":["pg_isready","-U","pattern_admin","-d","security_pattern"]},"initialDelaySeconds":10,"periodSeconds":5},"resources":{"limits":{"cpu":"500m","memory":"768Mi"},"requests":{"cpu":"100m","memory":"256Mi"}},"volumeMounts":[{"mountPath":"/var/lib/postgresql/data","name":"db1-data"}]}],"nodeSelector":{"kubernetes.io/hostname":"s2"}}},"volumeClaimTemplates":[{"metadata":{"name":"db1-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"5Gi"}},"storageClassName":"local-path"}}]}}
+    creationTimestamp: "2026-11-01T15:40:10Z"
+    generation: 1
+    name: db1-s2
+    namespace: pattern-data
+    resourceVersion: "7974"
+    uid: f0650a51-0fd2-4e83-83db-f9f576107b55
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: db1-s2
+    serviceName: db1-s2
+    template:
+      metadata:
+        labels:
+          app: db1-s2
+      spec:
+        containers:
+        - env:
+          - name: POSTGRES_DB
+            value: security_pattern
+          - name: POSTGRES_USER
+            value: pattern_admin
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: db1-credentials
+          - name: PGDATA
+            value: /var/lib/postgresql/data/pgdata
+          image: postgres:16-bookworm
+          imagePullPolicy: IfNotPresent
+          name: postgresql
+          ports:
+          - containerPort: 5432
+            protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+              - pg_isready
+              - -U
+              - pattern_admin
+              - -d
+              - security_pattern
+            failureThreshold: 3
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 768Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/postgresql/data
+            name: db1-data
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: s2
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: db1-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+        storageClassName: local-path
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 1
+    collisionCount: 0
+    currentReplicas: 1
+    currentRevision: db1-s2-88f7c6dd
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updateRevision: db1-s2-88f7c6dd
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"audit-bus","namespace":"pattern-observability"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"audit-bus"}},"serviceName":"audit-bus","template":{"metadata":{"labels":{"app":"audit-bus"}},"spec":{"containers":[{"args":["exec nats-server -js -sd /data -m 8222 -n audit-bus --auth \"$NATS_TOKEN\"\n"],"command":["/bin/sh","-c"],"env":[{"name":"NATS_TOKEN","valueFrom":{"secretKeyRef":{"key":"NATS_TOKEN","name":"audit-bus-auth"}}}],"image":"nats:2-alpine","livenessProbe":{"httpGet":{"path":"/healthz","port":"monitoring"},"initialDelaySeconds":15,"periodSeconds":10},"name":"nats","ports":[{"containerPort":4222,"name":"client"},{"containerPort":8222,"name":"monitoring"}],"readinessProbe":{"initialDelaySeconds":5,"periodSeconds":5,"tcpSocket":{"port":"client"}},"resources":{"limits":{"cpu":"250m","memory":"256Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"volumeMounts":[{"mountPath":"/data","name":"audit-bus-data"}]}],"nodeSelector":{"pattern-role":"audit-monitoring"},"securityContext":{"fsGroup":1000}}},"volumeClaimTemplates":[{"metadata":{"name":"audit-bus-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"2Gi"}},"storageClassName":"local-path"}}]}}
+    creationTimestamp: "2026-11-01T15:19:29Z"
+    generation: 2
+    name: audit-bus
+    namespace: pattern-observability
+    resourceVersion: "3823"
+    uid: cfd985ee-3f7d-4d4e-af0f-c16d9360ba73
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 0
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: audit-bus
+    serviceName: audit-bus
+    template:
+      metadata:
+        labels:
+          app: audit-bus
+      spec:
+        containers:
+        - args:
+          - |
+            exec nats-server -js -sd /data -m 8222 -n audit-bus --auth "$NATS_TOKEN"
+          command:
+          - /bin/sh
+          - -c
+          env:
+          - name: NATS_TOKEN
+            valueFrom:
+              secretKeyRef:
+                key: NATS_TOKEN
+                name: audit-bus-auth
+          image: nats:2-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: monitoring
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: nats
+          ports:
+          - containerPort: 4222
+            name: client
+            protocol: TCP
+          - containerPort: 8222
+            name: monitoring
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+            tcpSocket:
+              port: client
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 250m
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /data
+            name: audit-bus-data
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          pattern-role: audit-monitoring
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+        terminationGracePeriodSeconds: 30
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: audit-bus-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 2Gi
+        storageClassName: local-path
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 0
+    collisionCount: 0
+    currentRevision: audit-bus-7b8dd9c6b6
+    observedGeneration: 2
+    replicas: 0
+    updateRevision: audit-bus-7b8dd9c6b6
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"audit-bus-s3","namespace":"pattern-observability"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"audit-bus-s3"}},"serviceName":"audit-bus-s3","template":{"metadata":{"labels":{"app":"audit-bus-s3"}},"spec":{"containers":[{"args":["exec nats-server -js -sd /data -m 8222 -n audit-bus --auth \"$NATS_TOKEN\"\n"],"command":["/bin/sh","-c"],"env":[{"name":"NATS_TOKEN","valueFrom":{"secretKeyRef":{"key":"NATS_TOKEN","name":"audit-bus-auth"}}}],"image":"nats:2-alpine","livenessProbe":{"httpGet":{"path":"/healthz","port":"monitoring"},"initialDelaySeconds":15,"periodSeconds":10},"name":"nats","ports":[{"containerPort":4222,"name":"client"},{"containerPort":8222,"name":"monitoring"}],"readinessProbe":{"initialDelaySeconds":5,"periodSeconds":5,"tcpSocket":{"port":"client"}},"resources":{"limits":{"cpu":"250m","memory":"256Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"volumeMounts":[{"mountPath":"/data","name":"audit-bus-data"}]}],"nodeSelector":{"kubernetes.io/hostname":"s3"},"securityContext":{"fsGroup":1000}}},"volumeClaimTemplates":[{"metadata":{"name":"audit-bus-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"2Gi"}},"storageClassName":"local-path"}}]}}
+    creationTimestamp: "2026-11-01T15:50:43Z"
+    generation: 5
+    name: audit-bus-s3
+    namespace: pattern-observability
+    resourceVersion: "7892"
+    uid: f58b283a-e64c-46fd-8173-a1d181e7cc8b
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: audit-bus-s3
+    serviceName: audit-bus-s3
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-11-01T16:47:49Z"
+        labels:
+          app: audit-bus-s3
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - args:
+          - -c
+          - /etc/nats/nats.conf
+          command:
+          - nats-server
+          envFrom:
+          - secretRef:
+              name: audit-bus-users
+          image: nats:2-alpine
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz?js-enabled=true&js-server-only=true
+              port: monitoring
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: nats
+          ports:
+          - containerPort: 4222
+            name: client
+            protocol: TCP
+          - containerPort: 8222
+            name: monitoring
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz?js-enabled=true
+              port: monitoring
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: 250m
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nats
+            name: nats-config
+            readOnly: true
+          - mountPath: /data
+            name: audit-bus-data
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: s3
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: audit-bus-config
+          name: nats-config
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: audit-bus-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 2Gi
+        storageClassName: local-path
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 1
+    collisionCount: 0
+    currentReplicas: 1
+    currentRevision: audit-bus-s3-5945c4f4d5
+    observedGeneration: 5
+    readyReplicas: 1
+    replicas: 1
+    updateRevision: audit-bus-s3-5945c4f4d5
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "203"
+    uid: 7b357974-f5ff-418c-8c94-2f049326ceca
+  spec:
+    clusterIP: 10.43.0.1
+    clusterIPs:
+    - 10.43.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 6443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/4ySQYvbMBCF/0p5Z9m142TjFfRQdimUQgmk7aXsQZYnG9W2JKRJSgj+70WJl00b0vZm8958vHmjI5Q33yhE4ywk9iUEOmNbSKwp7I0mCAzEqlWsII9Q1jpWbJyN6dc1P0hzJM6DcblWzD3lxr01iQBxU3c/LYXsed9BoqvihbIvxZtPxrbv3rets/9EWDUQJLQL1Nr4X/bolU4z3a6hLB4i0wABH9xAvKVdTG7vAkPivlxUV1rUQfkE4LAjjAK9aqg/1dHVMVPev8DPidJnsMR0mtb9LjKFLE71Tpg/bdNeDy7Q4+f1X/baqriFRKNpVlez+7ouy+W8UkVV36lmURab2eZuSZvlfDYv9GKZ8k7si4i3ahkFoiedVptyf1xBoizyeZUXeVlAvAoR8vul9CRg/Ac1mP6wcr3Rh/SojH3uac1Kd6lXFzhNHV8indOcy19Up+LZaddD4uvjCqO4dGas/S33l4ff3ANxMPqVne567X8SiNSTZhduHHMcx18BAAD//5X9LCMyAwAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: coredns
+      objectset.rio.cattle.io/owner-namespace: kube-system
+      prometheus.io/port: "9153"
+      prometheus.io/scrape: "true"
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    labels:
+      k8s-app: kube-dns
+      kubernetes.io/cluster-service: "true"
+      kubernetes.io/name: CoreDNS
+      objectset.rio.cattle.io/hash: bce283298811743a0386ab510f2f67ef74240c57
+    name: kube-dns
+    namespace: kube-system
+    resourceVersion: "280"
+    uid: 65aefed9-64fa-4130-afb2-41847234a60e
+  spec:
+    clusterIP: 10.43.0.10
+    clusterIPs:
+    - 10.43.0.10
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: 53
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+      targetPort: 53
+    - name: metrics
+      port: 9153
+      protocol: TCP
+      targetPort: 9153
+    selector:
+      k8s-app: kube-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/4SQQWsbMRCF/0p5Z9nNep04FfRQWnopBUNKL6WHWe04VleWhGa8xZj970UbFxLaJCchvZn3vqczKPvvXMSnCIuxgcHgYw+LOy6jdwyDAyv1pAR7BsWYlNSnKPWaul/sVFiXxaelI9XAS5/e+uoA86yefkcui/txgMXQyiNlbMybLz727z/0fYqvWkQ6MGxFLN7JQriMXObjgf31bcnkqsVw7HghJ1E+YDII1HGYO1ahRFaWuujCUfRRhIWWY016Onbh+vqE6wWePckeFnTdt527uWrc7abhZtXuqF11q83uev2uu2HabK46t1tTJfxvdTy8P1NKMrtayefPdPDhtE3BuxMstoV3XD4dKdwpuQEGORUV2B/nvzl71SwXAXa9bg1ySZpcCrD49nELA6Vyz7qdJy4L008D4cBOU5l/81YWlPO/4NM0/QkAAP//sKxN444CAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: metrics-server-service
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    labels:
+      kubernetes.io/cluster-service: "true"
+      kubernetes.io/name: Metrics-server
+      objectset.rio.cattle.io/hash: a5d3bc601c871e123fa32b27f549b6ea770bcf4a
+    name: metrics-server
+    namespace: kube-system
+    resourceVersion: "325"
+    uid: fe3612f7-3d0e-4518-ba9e-5c5cecedf543
+  spec:
+    clusterIP: 10.43.82.198
+    clusterIPs:
+    - 10.43.82.198
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: PreferDualStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: https
+    selector:
+      k8s-app: metrics-server
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"data-service","namespace":"pattern-app"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"data-service"}}}
+    creationTimestamp: "2026-11-01T17:14:24Z"
+    name: data-service
+    namespace: pattern-app
+    resourceVersion: "7422"
+    uid: 28a442df-2add-40e4-8951-52c1aa47cb13
+  spec:
+    clusterIP: 10.43.61.253
+    clusterIPs:
+    - 10.43.61.253
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: data-service
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"job-controller","namespace":"pattern-app"},"spec":{"ports":[{"name":"http","nodePort":30080,"port":8080,"targetPort":"http"}],"selector":{"app":"job-controller"},"type":"NodePort"}}
+    creationTimestamp: "2026-11-01T22:09:40Z"
+    name: job-controller
+    namespace: pattern-app
+    resourceVersion: "8977"
+    uid: 11d17410-6d69-4aba-9980-b99fb9c4cd67
+  spec:
+    clusterIP: 10.43.21.151
+    clusterIPs:
+    - 10.43.21.151
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      nodePort: 30080
+      port: 8080
+      protocol: TCP
+      targetPort: http
+    selector:
+      app: job-controller
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"db1","namespace":"pattern-data"},"spec":{"ports":[{"name":"postgresql","port":5432,"targetPort":5432}],"selector":{"app":"db1"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-11-01T15:12:31Z"
+    name: db1
+    namespace: pattern-data
+    resourceVersion: "3388"
+    uid: 6b1b7076-b7b7-4b09-9cda-b19ece7c96d0
+  spec:
+    clusterIP: 10.43.174.246
+    clusterIPs:
+    - 10.43.174.246
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: postgresql
+      port: 5432
+      protocol: TCP
+      targetPort: 5432
+    selector:
+      app: db1-s2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"db1-s2","namespace":"pattern-data"},"spec":{"clusterIP":"None","ports":[{"port":5432,"targetPort":5432}],"selector":{"app":"db1-s2"}}}
+    creationTimestamp: "2026-11-01T15:40:10Z"
+    name: db1-s2
+    namespace: pattern-data
+    resourceVersion: "3255"
+    uid: 7f87f1c7-0ab1-4e9b-b82c-8acaab100848
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 5432
+      protocol: TCP
+      targetPort: 5432
+    selector:
+      app: db1-s2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"audit-bus","namespace":"pattern-observability"},"spec":{"ports":[{"name":"client","port":4222,"targetPort":4222},{"name":"monitoring","port":8222,"targetPort":8222}],"selector":{"app":"audit-bus"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-11-01T15:19:29Z"
+    name: audit-bus
+    namespace: pattern-observability
+    resourceVersion: "3798"
+    uid: 158c0ba4-b06b-40f7-8b50-f5a2ac221999
+  spec:
+    clusterIP: 10.43.197.214
+    clusterIPs:
+    - 10.43.197.214
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: client
+      port: 4222
+      protocol: TCP
+      targetPort: 4222
+    - name: monitoring
+      port: 8222
+      protocol: TCP
+      targetPort: 8222
+    selector:
+      app: audit-bus-s3
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"audit-bus-s3","namespace":"pattern-observability"},"spec":{"ports":[{"name":"client","port":4222,"targetPort":4222},{"name":"monitoring","port":8222,"targetPort":8222}],"selector":{"app":"audit-bus-s3"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-11-01T15:50:43Z"
+    name: audit-bus-s3
+    namespace: pattern-observability
+    resourceVersion: "3713"
+    uid: 5a89951a-38ff-4c10-b1f2-502760a9dfb8
+  spec:
+    clusterIP: 10.43.92.93
+    clusterIPs:
+    - 10.43.92.93
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: client
+      port: 4222
+      protocol: TCP
+      targetPort: 4222
+    - name: monitoring
+      port: 8222
+      protocol: TCP
+      targetPort: 8222
+    selector:
+      app: audit-bus-s3
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""

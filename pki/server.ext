@@ -1,0 +1,4 @@
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:job-controller,DNS:job-controller.pattern-app,DNS:job-controller.pattern-app.svc,DNS:job-controller.pattern-app.svc.cluster.local,IP:192.168.50.11,IP:192.168.60.11

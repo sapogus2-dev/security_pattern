@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: data-service-ingress
+  namespace: pattern-app
+spec:
+  podSelector:
+    matchLabels:
+      app: data-service
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: pattern-app
+          podSelector:
+            matchLabels:
+              app: job-controller
+      ports:
+        - protocol: TCP
+          port: 8082
+
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: pattern-observability
+          podSelector:
+            matchLabels:
+              app: job-monitor
+      ports:
+        - protocol: TCP
+          port: 8082

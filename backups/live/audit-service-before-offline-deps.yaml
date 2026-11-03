@@ -1,0 +1,156 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"audit-service","namespace":"pattern-observability"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"audit-service"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"audit-service"}},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["python","-u","/app/main.py"],"env":[{"name":"NATS_URL","value":"nats://audit-bus:4222"},{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"}],"envFrom":[{"secretRef":{"name":"audit-reader-auth"}}],"image":"python:3.12-slim-bookworm","name":"audit","resources":{"limits":{"cpu":"250m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true},{"mountPath":"/data","name":"journal"},{"mountPath":"/tmp","name":"temporary"}]}],"initContainers":[{"args":["install","--no-cache-dir","--disable-pip-version-check","--target=/deps","nats-py==2.13.0"],"command":["python","-m","pip"],"env":[{"name":"HOME","value":"/tmp"}],"image":"python:3.12-slim-bookworm","name":"install-dependencies","resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/deps","name":"dependencies"},{"mountPath":"/tmp","name":"temporary"}]}],"nodeSelector":{"kubernetes.io/hostname":"s3"},"securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"volumes":[{"configMap":{"name":"audit-service-code"},"name":"code"},{"emptyDir":{},"name":"dependencies"},{"emptyDir":{},"name":"temporary"},{"name":"journal","persistentVolumeClaim":{"claimName":"audit-journal"}}]}}}}
+  creationTimestamp: "2026-11-01T17:04:31Z"
+  generation: 2
+  name: audit-service
+  namespace: pattern-observability
+  resourceVersion: "14024"
+  uid: 9f9a010e-2750-413e-bc8d-179ffb1deec1
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: audit-service
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-11-01T17:06:55Z"
+      labels:
+        app: audit-service
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - python
+        - -u
+        - /app/main.py
+        env:
+        - name: NATS_URL
+          value: nats://audit-bus:4222
+        - name: PYTHONPATH
+          value: /deps
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        envFrom:
+        - secretRef:
+            name: audit-reader-auth
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        name: audit
+        resources:
+          limits:
+            cpu: 250m
+            memory: 192Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /app
+          name: code
+          readOnly: true
+        - mountPath: /deps
+          name: dependencies
+          readOnly: true
+        - mountPath: /data
+          name: journal
+        - mountPath: /tmp
+          name: temporary
+      dnsPolicy: ClusterFirst
+      initContainers:
+      - args:
+        - install
+        - --no-cache-dir
+        - --disable-pip-version-check
+        - --target=/deps
+        - nats-py==2.13.0
+        command:
+        - python
+        - -m
+        - pip
+        env:
+        - name: HOME
+          value: /tmp
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        name: install-dependencies
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /deps
+          name: dependencies
+        - mountPath: /tmp
+          name: temporary
+      nodeSelector:
+        kubernetes.io/hostname: s3
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: audit-service-code
+        name: code
+      - emptyDir: {}
+        name: dependencies
+      - emptyDir: {}
+        name: temporary
+      - name: journal
+        persistentVolumeClaim:
+          claimName: audit-journal
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-11-01T17:04:31Z"
+    lastUpdateTime: "2026-11-01T17:07:31Z"
+    message: ReplicaSet "audit-service-6cb89ffdc6" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-11-02T13:26:34Z"
+    lastUpdateTime: "2026-11-02T13:26:34Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 2
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1

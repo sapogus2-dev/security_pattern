@@ -1,0 +1,6 @@
+2026-11-01 22:42:35,179 INFO job_monitor_started
+2026-11-01 22:42:35,281 INFO monitor_heartbeat jobs=1 new_failures=0
+2026-11-01 22:43:35,883 INFO monitor_heartbeat jobs=2 new_failures=0
+2026-11-01 22:43:50,937 WARNING failed_job_recorded job_id=8c9d9300-7b03-400b-865a-38a1895f24a1 reason=BackoffLimitExceeded
+2026-11-01 22:44:37,391 INFO monitor_heartbeat jobs=2 new_failures=0
+2026-11-01 22:45:38,228 INFO monitor_heartbeat jobs=0 new_failures=0

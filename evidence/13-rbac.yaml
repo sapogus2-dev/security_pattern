@@ -1,0 +1,934 @@
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:bootstrap-signer
+    namespace: kube-public
+    resourceVersion: "193"
+    uid: ac472241-54c5-4849-b148-feb83cc51b26
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - configmaps
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - ""
+    resourceNames:
+    - cluster-info
+    resources:
+    - configmaps
+    verbs:
+    - update
+  - apiGroups:
+    - ""
+    - events.k8s.io
+    resources:
+    - events
+    verbs:
+    - create
+    - patch
+    - update
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: extension-apiserver-authentication-reader
+    namespace: kube-system
+    resourceVersion: "187"
+    uid: e2fb0d72-6b0a-4b15-bdf2-da001ef739d4
+  rules:
+  - apiGroups:
+    - ""
+    resourceNames:
+    - extension-apiserver-authentication
+    resources:
+    - configmaps
+    verbs:
+    - get
+    - list
+    - watch
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system::leader-locking-kube-controller-manager
+    namespace: kube-system
+    resourceVersion: "191"
+    uid: d33445be-1407-458d-bde2-161e7afb4231
+  rules:
+  - apiGroups:
+    - coordination.k8s.io
+    resources:
+    - leases
+    verbs:
+    - create
+    - get
+    - list
+    - update
+    - watch
+  - apiGroups:
+    - coordination.k8s.io
+    resources:
+    - leasecandidates
+    verbs:
+    - create
+    - get
+    - list
+    - update
+    - watch
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system::leader-locking-kube-scheduler
+    namespace: kube-system
+    resourceVersion: "192"
+    uid: c88c77e0-b002-4ab3-ba41-7cc997e6b576
+  rules:
+  - apiGroups:
+    - coordination.k8s.io
+    resources:
+    - leases
+    verbs:
+    - create
+    - get
+    - list
+    - update
+    - watch
+  - apiGroups:
+    - coordination.k8s.io
+    resources:
+    - leasecandidates
+    verbs:
+    - create
+    - get
+    - list
+    - update
+    - watch
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:bootstrap-signer
+    namespace: kube-system
+    resourceVersion: "188"
+    uid: 1db6268a-555c-4924-86a4-f36da7aff045
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - secrets
+    verbs:
+    - get
+    - list
+    - watch
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:cloud-provider
+    namespace: kube-system
+    resourceVersion: "189"
+    uid: d2b3ef9b-cc06-4ebf-9e4d-48bd4bf6f634
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - configmaps
+    verbs:
+    - create
+    - get
+    - list
+    - watch
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:token-cleaner
+    namespace: kube-system
+    resourceVersion: "190"
+    uid: c9d7d85a-13e5-444d-9ca6-dafc0f934ef9
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - secrets
+    verbs:
+    - delete
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - ""
+    - events.k8s.io
+    resources:
+    - events
+    verbs:
+    - create
+    - patch
+    - update
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"Role","metadata":{"annotations":{},"name":"job-controller-executor","namespace":"pattern-exec"},"rules":[{"apiGroups":[""],"resources":["configmaps"],"verbs":["create","get","patch","delete"]},{"apiGroups":["batch"],"resources":["jobs"],"verbs":["create","get","list","watch","delete"]}]}
+    creationTimestamp: "2026-11-01T22:02:16Z"
+    name: job-controller-executor
+    namespace: pattern-exec
+    resourceVersion: "8701"
+    uid: 910653fe-7dbe-42fa-bfda-34c8f1f87674
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - configmaps
+    verbs:
+    - create
+    - get
+    - patch
+    - delete
+  - apiGroups:
+    - batch
+    resources:
+    - jobs
+    verbs:
+    - create
+    - get
+    - list
+    - watch
+    - delete
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"Role","metadata":{"annotations":{},"name":"job-monitor","namespace":"pattern-exec"},"rules":[{"apiGroups":["batch"],"resources":["jobs"],"verbs":["get","list","watch"]}]}
+    creationTimestamp: "2026-11-01T22:40:41Z"
+    name: job-monitor
+    namespace: pattern-exec
+    resourceVersion: "10232"
+    uid: afbe9632-8ca2-471d-a114-f4bfd5ee1968
+  rules:
+  - apiGroups:
+    - batch
+    resources:
+    - jobs
+    verbs:
+    - get
+    - list
+    - watch
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:bootstrap-signer
+    namespace: kube-public
+    resourceVersion: "200"
+    uid: 862aeb62-901c-422c-877e-456212d32ca7
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: system:controller:bootstrap-signer
+  subjects:
+  - kind: ServiceAccount
+    name: bootstrap-signer
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/4ySv27jMAyHX+XA2fI5sX1xDNxwt3ToFqBdig60xCSqZdKQZPdPkHcvnLRBOyTpKJD88JE/7QB7e08+WGGowTeoUxziVrx9w2iF07YKqZXf4wwSaC0bqGEljv5bNpY3kEBHEQ1GhHoHyCzxMBempzRPpGOgmHorqcYYHU0wO1EgOVuXZyavNmMLNbR5+FIZZ8mvW8vm7z9jhK8iGDuCGrTuftQaetRTfzs0pMJriNTBPgGHDbmLC20xbKGGMquWxZ+qLEpdFtW8mOV6sc5KqvIFLZuqWmdzNFk5n6Afam0elHYyGKWFoxfnyKsOGTfk1ZQEcbT6cFLlCQ15OM6ecfXiaEXrQxi9vfEy9Jdy/R4qnLToJRJPn0JhbwP58azNPoEwHM8C9cPuE3cXTqZXtry0z+P+PQAA//8x+Zq3oQIAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: ccm
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    labels:
+      objectset.rio.cattle.io/hash: 5089468545c5482413c7f05e837e9b88f02ad052
+    name: k3s-cloud-controller-manager-authentication-reader
+    namespace: kube-system
+    resourceVersion: "268"
+    uid: 39155b41-b7b5-40a4-af65-d2b31dc73676
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: extension-apiserver-authentication-reader
+  subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: k3s-cloud-controller-manager
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/4ySP0/DMBDFvwq6OQmkbaoqEkNZGNiKxIIYLvZreySxI9sJf6p+d+RCUTs0MFqn9/P7+bwj7uQJzos1VJKrWGXch6118slBrMnqhc/EXg85JVSL0VTSyja4E6PFbCihFoE1B6ZyR2yMDYecj0dbvUIFj5A5sZniEBpEmEQKJRfn9s3ApZuhppLqqT+ZDHly9SBG3y61tuZPhOEWVFI0Sh1Yw/0r4jtWMVf3FVL/4QNa2ifUcIVmVGzLfkslFXquoVVV5MjVBJiogteTm1mB2VQviiKv5noxXc8j9Kdii+BE+dTDDXDpeeORTs42WGF9ePxO7p3tu7E9ni+Rfq/He4CJnyDlTk46wARRB8CxzT4h33/rU/m8O+Ie4QZRWCplexPogteYy8v+KwAA///W26sDjQIAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: auth-reader
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    labels:
+      objectset.rio.cattle.io/hash: 5d6dedcb51e1c2ee2c5af2045e43d8551b6d83f6
+    name: metrics-server-auth-reader
+    namespace: kube-system
+    resourceVersion: "306"
+    uid: 0d597b8d-8890-43fd-a8b3-20bdbe698362
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: extension-apiserver-authentication-reader
+  subjects:
+  - kind: ServiceAccount
+    name: metrics-server
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system::extension-apiserver-authentication-reader
+    namespace: kube-system
+    resourceVersion: "194"
+    uid: 392af6b1-3043-4562-9f20-0f3c8ebd6008
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: extension-apiserver-authentication-reader
+  subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: system:kube-controller-manager
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: system:kube-scheduler
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system::leader-locking-kube-controller-manager
+    namespace: kube-system
+    resourceVersion: "195"
+    uid: 33b3e1c3-8076-4ca2-8829-32d3c3f47f34
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: system::leader-locking-kube-controller-manager
+  subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: system:kube-controller-manager
+  - kind: ServiceAccount
+    name: kube-controller-manager
+    namespace: kube-system
+  - kind: ServiceAccount
+    name: leader-election-controller
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system::leader-locking-kube-scheduler
+    namespace: kube-system
+    resourceVersion: "196"
+    uid: a28d35bd-de49-4bc9-8770-67a1e5c6c895
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: system::leader-locking-kube-scheduler
+  subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: system:kube-scheduler
+  - kind: ServiceAccount
+    name: kube-scheduler
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:bootstrap-signer
+    namespace: kube-system
+    resourceVersion: "197"
+    uid: 19f6ffb9-e47a-492c-ba01-c26104d3e461
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: system:controller:bootstrap-signer
+  subjects:
+  - kind: ServiceAccount
+    name: bootstrap-signer
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:cloud-provider
+    namespace: kube-system
+    resourceVersion: "198"
+    uid: fd265028-a675-4411-bfb6-8c33d7f0d0c6
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: system:controller:cloud-provider
+  subjects:
+  - kind: ServiceAccount
+    name: cloud-provider
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+    creationTimestamp: "2026-11-01T14:19:13Z"
+    labels:
+      kubernetes.io/bootstrapping: rbac-defaults
+    name: system:controller:token-cleaner
+    namespace: kube-system
+    resourceVersion: "199"
+    uid: 6d82a947-4eca-4211-9670-2552cd4272fe
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: system:controller:token-cleaner
+  subjects:
+  - kind: ServiceAccount
+    name: token-cleaner
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"RoleBinding","metadata":{"annotations":{},"name":"job-controller-executor","namespace":"pattern-exec"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"Role","name":"job-controller-executor"},"subjects":[{"kind":"ServiceAccount","name":"job-controller","namespace":"pattern-app"}]}
+    creationTimestamp: "2026-11-01T22:02:16Z"
+    name: job-controller-executor
+    namespace: pattern-exec
+    resourceVersion: "8702"
+    uid: d8b61504-86cd-4c0f-9063-6f0f9ec5380a
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: job-controller-executor
+  subjects:
+  - kind: ServiceAccount
+    name: job-controller
+    namespace: pattern-app
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"RoleBinding","metadata":{"annotations":{},"name":"job-monitor","namespace":"pattern-exec"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"Role","name":"job-monitor"},"subjects":[{"kind":"ServiceAccount","name":"job-monitor","namespace":"pattern-observability"}]}
+    creationTimestamp: "2026-11-01T22:40:41Z"
+    name: job-monitor
+    namespace: pattern-exec
+    resourceVersion: "10233"
+    uid: 37c7f4ec-3c7d-4ea8-8080-ec6719804dd2
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: job-monitor
+  subjects:
+  - kind: ServiceAccount
+    name: job-monitor
+    namespace: pattern-observability
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:21Z"
+    name: default
+    namespace: default
+    resourceVersion: "401"
+    uid: 68ffe751-8163-440e-b608-4c048ec98bf8
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:21Z"
+    name: default
+    namespace: kube-node-lease
+    resourceVersion: "398"
+    uid: 67aca8cb-872c-4b43-99dc-d8031121c061
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:21Z"
+    name: default
+    namespace: kube-public
+    resourceVersion: "399"
+    uid: b2147ab1-9ee1-4199-8356-5d5aefe78ceb
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:19Z"
+    name: attachdetach-controller
+    namespace: kube-system
+    resourceVersion: "372"
+    uid: a67ece51-7c9a-415c-9b64-42fc768c011b
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    name: certificate-controller
+    namespace: kube-system
+    resourceVersion: "239"
+    uid: e090bd51-8823-4057-9f84-1c1e9a2ef879
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    name: clusterrole-aggregation-controller
+    namespace: kube-system
+    resourceVersion: "362"
+    uid: 0bfabfe7-4b21-4a88-9215-8e058f02259f
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/4yPzU7rQAxGX+XqW6e5+WsTRmLRNUsk9s6MQ4ckdpVxg1DVd0fZIaECS+vYR8dX0Dm+8JKiChzWEhnGKAEOz7ys0fPRe72IIcPMRoGM4K4gETWyqJK2Ufs39pbY8iVq7sls4jzq/7iJkN3l+i687F7XEQ5jnb6Qtcz+PUUJj8cQVH5VCM0MB68LB0l/Wk9n8tvNeOl5lz6S8Yxbhol6nn586kTpBIfec9XV1UPXlWXb1FTU3YH6fVkM1XBoeWibqin8vt2k3/LuBtw+AwAA///oKnY0kgEAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: coredns
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    labels:
+      objectset.rio.cattle.io/hash: bce283298811743a0386ab510f2f67ef74240c57
+    name: coredns
+    namespace: kube-system
+    resourceVersion: "273"
+    uid: f47c6fa8-9a77-4cf9-8028-ac69f3f0a8dc
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    name: cronjob-controller
+    namespace: kube-system
+    resourceVersion: "253"
+    uid: 0caf43cc-406a-4893-ab7b-4933ef8c67e3
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: daemon-set-controller
+    namespace: kube-system
+    resourceVersion: "236"
+    uid: fef4c397-e29e-4447-b25e-c4ae021f1a6b
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:21Z"
+    name: default
+    namespace: kube-system
+    resourceVersion: "400"
+    uid: e011cb7b-16d6-4901-b018-091ce7570076
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: deployment-controller
+    namespace: kube-system
+    resourceVersion: "237"
+    uid: 5e13f553-2577-481b-9cb5-5aa041d00947
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:19Z"
+    name: device-taint-eviction-controller
+    namespace: kube-system
+    resourceVersion: "365"
+    uid: 3709dd20-b4a0-44f4-9111-b4e00e5fab9e
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: disruption-controller
+    namespace: kube-system
+    resourceVersion: "238"
+    uid: b8245d5d-66c6-44bc-8e07-ba0c76324785
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: endpoint-controller
+    namespace: kube-system
+    resourceVersion: "228"
+    uid: d3628121-ba5f-455c-9578-d84544d055cb
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: endpointslice-controller
+    namespace: kube-system
+    resourceVersion: "231"
+    uid: ad2e55be-715a-47e9-863c-50b64d0cc6f7
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    name: endpointslicemirroring-controller
+    namespace: kube-system
+    resourceVersion: "247"
+    uid: 60aec770-36b4-458c-b589-2fc5f638680f
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    name: ephemeral-volume-controller
+    namespace: kube-system
+    resourceVersion: "275"
+    uid: 461bea0e-e988-49cf-8c09-4c9f13c14f33
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: expand-controller
+    namespace: kube-system
+    resourceVersion: "221"
+    uid: 999941c3-6328-4c06-8ff6-7aee0caba188
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    name: generic-garbage-collector
+    namespace: kube-system
+    resourceVersion: "257"
+    uid: 035e7218-f3ed-4c6e-a76c-b54188fc94f6
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    name: horizontal-pod-autoscaler
+    namespace: kube-system
+    resourceVersion: "361"
+    uid: 81244079-2431-4db0-9878-75724a4c398f
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:19Z"
+    name: job-controller
+    namespace: kube-system
+    resourceVersion: "370"
+    uid: 6aef14c5-649d-4cda-b574-7acecc9c0e95
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    name: legacy-service-account-token-cleaner
+    namespace: kube-system
+    resourceVersion: "320"
+    uid: adbbc96c-1c96-45fb-adfd-985ea82a7ae4
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/4yQQUvEMBCF/4rMuVlb05YS8LBnj4L3aTLdxraZkpmtyLL/XYogelj1ODzex5vvArjGF8oSOYGDrYICppgCOHimvEVPR+/5nBQKWEgxoCK4C2BKrKiRk+wn96/kVUgPOfLBo+pMh8j3cQdBcTPnt0TZnLYJHExWviVbVdw9xRQejyFw+hORcCFwMLPH2YhyxhP9qyQr+r05nXsy8i5KC1wLmLGn+dfXRpQRHFSdHWzj22YYem/Ltm5LO9R2qJquDJ1vO3wI2Id6h/4YuaKOZs28xd09ZSOfvg1+Cb+57/oRAAD///h+7Ma3AQAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: local-storage
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    labels:
+      objectset.rio.cattle.io/hash: 183f35c65ffbc3064603f43f1580d8c68a2dabd4
+    name: local-path-provisioner-service-account
+    namespace: kube-system
+    resourceVersion: "285"
+    uid: 61991a70-c2ab-4758-bcf5-5b860fe2ef81
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/4TPPU/DMBDG8a+Cbk4CeSlRLDF0ZkRiv/ieUJPEjuxrUFX1u6PAwlDa0X6kn/53Jl7cO2JywZOhtaSMRueFDL0hrs5ib204eqWMZigLK5M5E3sflNUFn7Zn6D9hNUGL6EJhWXVC4cKj2yDK/t3Dl0fMP9aRDI11+rOsZfbw6ry87EWCv0t4nkFmS4zOpjwhroi5YJnCacZP/n0gLWw3ZTz2yNMpKWa6ZDRxj+nmmQdOBzKE8glVs0NZo3nmttrZTkSkGTr0Vd0NZdO2bTPIhl4Npt//qx2X7wAAAP//ruNhwKsBAAA
+      objectset.rio.cattle.io/id: ""
+      objectset.rio.cattle.io/owner-gvk: k3s.cattle.io/v1, Kind=Addon
+      objectset.rio.cattle.io/owner-name: metrics-server-deployment
+      objectset.rio.cattle.io/owner-namespace: kube-system
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    labels:
+      objectset.rio.cattle.io/hash: e10e245e13e46a725c9dddd4f9eb239f147774fd
+    name: metrics-server
+    namespace: kube-system
+    resourceVersion: "317"
+    uid: df0d7091-a78e-4b3e-aa47-4539d6487cad
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: namespace-controller
+    namespace: kube-system
+    resourceVersion: "235"
+    uid: 7d1a8730-2f82-4c91-8e43-f597228e0ae7
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    name: node-controller
+    namespace: kube-system
+    resourceVersion: "240"
+    uid: 571409a5-a07e-4463-828d-ba7eaa4c80d5
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    name: persistent-volume-binder
+    namespace: kube-system
+    resourceVersion: "254"
+    uid: 2556c5a7-8585-4f9a-86e2-aa7104eb4971
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    name: pod-garbage-collector
+    namespace: kube-system
+    resourceVersion: "250"
+    uid: ffc36ecf-33b7-4405-b56c-f9f4cc99c4f1
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    name: pv-protection-controller
+    namespace: kube-system
+    resourceVersion: "258"
+    uid: 11e605c3-97f0-4193-bef5-f69e8a21d14a
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    name: pvc-protection-controller
+    namespace: kube-system
+    resourceVersion: "256"
+    uid: 4673858c-647e-4bb9-919e-677c6af2c1b5
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    name: replicaset-controller
+    namespace: kube-system
+    resourceVersion: "251"
+    uid: 85870613-9ecb-4816-a112-de03e9166037
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:15Z"
+    name: replication-controller
+    namespace: kube-system
+    resourceVersion: "233"
+    uid: 0532e83f-05e7-4374-a3c4-41d942a9376b
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    name: resource-claim-controller
+    namespace: kube-system
+    resourceVersion: "288"
+    uid: f9bb9334-4b8f-4995-a944-ed3ee8f1fccf
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:20Z"
+    name: resourcequota-controller
+    namespace: kube-system
+    resourceVersion: "373"
+    uid: 2fe40c73-22df-4338-9b78-ff42e4bb71a6
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:19Z"
+    name: root-ca-cert-publisher
+    namespace: kube-system
+    resourceVersion: "364"
+    uid: 9378dd0c-c56f-4172-86c0-67adcf226b6d
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    name: service-account-controller
+    namespace: kube-system
+    resourceVersion: "360"
+    uid: d90f7d63-d13a-460c-b7bc-f52aef13729d
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:19Z"
+    name: service-cidrs-controller
+    namespace: kube-system
+    resourceVersion: "369"
+    uid: 81afd448-9d3c-4fa0-bdd6-4b003eb109ab
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:20Z"
+    name: statefulset-controller
+    namespace: kube-system
+    resourceVersion: "374"
+    uid: 08ebf8a2-4a51-41d8-8b20-9d7f0ae461e4
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:19Z"
+    name: token-cleaner
+    namespace: kube-system
+    resourceVersion: "371"
+    uid: 2fddf228-c780-4f8a-aed5-f9d4a977a9bb
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:17Z"
+    name: ttl-after-finished-controller
+    namespace: kube-system
+    resourceVersion: "264"
+    uid: 4df18af6-04ac-4ec9-a293-d5de4ca5c22f
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:20Z"
+    name: ttl-controller
+    namespace: kube-system
+    resourceVersion: "375"
+    uid: 529c74f5-3dd3-4c23-be91-24741193953e
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    name: validatingadmissionpolicy-status-controller
+    namespace: kube-system
+    resourceVersion: "338"
+    uid: 574db579-2195-4128-bada-f3b738da9ca1
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:18Z"
+    name: volumeattributesclass-protection-controller
+    namespace: kube-system
+    resourceVersion: "363"
+    uid: 26833c0e-8502-4fc0-990b-6717824c6518
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T16:35:27Z"
+    name: default
+    namespace: pattern-app
+    resourceVersion: "5511"
+    uid: eb81006f-1039-4e9a-a3f1-1f2a2613d374
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"ServiceAccount","metadata":{"annotations":{},"name":"job-controller","namespace":"pattern-app"}}
+    creationTimestamp: "2026-11-01T22:02:16Z"
+    name: job-controller
+    namespace: pattern-app
+    resourceVersion: "8700"
+    uid: b1b10f88-77d3-4f21-9734-b06888f72757
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T15:07:04Z"
+    name: default
+    namespace: pattern-data
+    resourceVersion: "1843"
+    uid: c61de770-4fac-4133-af1e-663a3258b51c
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T21:59:06Z"
+    name: default
+    namespace: pattern-exec
+    resourceVersion: "8583"
+    uid: 60a06b96-1907-48c8-ba49-67bcc7dae595
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T15:06:31Z"
+    name: default
+    namespace: pattern-jobs
+    resourceVersion: "1820"
+    uid: ccf71560-7e5e-47c2-970e-4f13cf3b61b3
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T15:07:24Z"
+    name: default
+    namespace: pattern-observability
+    resourceVersion: "1859"
+    uid: c2aa0720-41d1-4e6a-a90d-d38fee790af1
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"ServiceAccount","metadata":{"annotations":{},"name":"job-monitor","namespace":"pattern-observability"}}
+    creationTimestamp: "2026-11-01T22:40:41Z"
+    name: job-monitor
+    namespace: pattern-observability
+    resourceVersion: "10231"
+    uid: 60446d9c-af84-4965-a816-dcf2844e61fd
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-11-01T15:06:23Z"
+    name: default
+    namespace: pattern-system
+    resourceVersion: "1812"
+    uid: 601522aa-454d-45e1-b103-88d26abdd75a
+kind: List
+metadata:
+  resourceVersion: ""

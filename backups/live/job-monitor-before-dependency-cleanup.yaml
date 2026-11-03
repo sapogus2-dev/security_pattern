@@ -1,0 +1,168 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "7"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"job-monitor","namespace":"pattern-observability"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"job-monitor"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"job-monitor"}},"spec":{"containers":[{"command":["python","-u","/app/main.py"],"env":[{"name":"REACTION_SERVICE_URL","value":"http://reaction-service.pattern-observability.svc.cluster.local:8080"},{"name":"DATA_SERVICE_INTERNAL_URL","value":"http://data-service.pattern-app.svc.cluster.local:8082"},{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"},{"name":"HOME","value":"/tmp"},{"name":"EXECUTION_TIMEOUT_SECONDS","value":"12"},{"name":"MODULE_EXECUTION_TIMEOUT_SECONDS","value":"24"}],"envFrom":[{"secretRef":{"name":"monitor-data-internal-auth"}},{"secretRef":{"name":"reaction-api-auth"}}],"image":"python:3.12-slim-bookworm","name":"monitor","resources":{"limits":{"cpu":"200m","memory":"192Mi"},"requests":{"cpu":"25m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true},{"mountPath":"/tmp","name":"temporary"}]}],"initContainers":[{"args":["install","--no-cache-dir","--disable-pip-version-check","--target=/deps","psycopg[binary]==3.2.3"],"command":["python","-m","pip"],"env":[{"name":"HOME","value":"/tmp"}],"image":"python:3.12-slim-bookworm","name":"install-dependencies","resources":{"limits":{"cpu":"250m","memory":"192Mi"},"requests":{"cpu":"25m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/deps","name":"dependencies"},{"mountPath":"/tmp","name":"temporary"}]}],"nodeSelector":{"kubernetes.io/hostname":"s3"},"securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"serviceAccountName":"job-monitor","volumes":[{"configMap":{"name":"job-monitor-code"},"name":"code"},{"emptyDir":{},"name":"dependencies"},{"emptyDir":{},"name":"temporary"}]}}}}
+  creationTimestamp: "2026-11-01T22:41:59Z"
+  generation: 11
+  name: job-monitor
+  namespace: pattern-observability
+  resourceVersion: "29575"
+  uid: fdbf2f0a-c4c7-4fe5-aefb-7d58091f9747
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: job-monitor
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-11-02T18:41:52Z"
+      labels:
+        app: job-monitor
+    spec:
+      containers:
+      - command:
+        - python
+        - -u
+        - /app/main.py
+        env:
+        - name: REACTION_SERVICE_URL
+          value: http://reaction-service.pattern-observability.svc.cluster.local:8080
+        - name: DATA_SERVICE_INTERNAL_URL
+          value: http://data-service.pattern-app.svc.cluster.local:8082
+        - name: PYTHONPATH
+          value: /deps
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        - name: HOME
+          value: /tmp
+        - name: EXECUTION_TIMEOUT_SECONDS
+          value: "12"
+        - name: MODULE_EXECUTION_TIMEOUT_SECONDS
+          value: "24"
+        envFrom:
+        - secretRef:
+            name: monitor-data-internal-auth
+        - secretRef:
+            name: reaction-api-auth
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        name: monitor
+        resources:
+          limits:
+            cpu: 200m
+            memory: 192Mi
+          requests:
+            cpu: 25m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /app
+          name: code
+          readOnly: true
+        - mountPath: /deps
+          name: dependencies
+          readOnly: true
+        - mountPath: /tmp
+          name: temporary
+      dnsPolicy: ClusterFirst
+      initContainers:
+      - args:
+        - install
+        - --no-cache-dir
+        - --disable-pip-version-check
+        - --target=/deps
+        - psycopg[binary]==3.2.3
+        command:
+        - python
+        - -m
+        - pip
+        env:
+        - name: HOME
+          value: /tmp
+        - name: EXECUTION_TIMEOUT_SECONDS
+          value: "12"
+        - name: REACTION_SERVICE_URL
+          value: http://reaction-service.pattern-observability.svc.cluster.local:8080
+        - name: MODULE_EXECUTION_TIMEOUT_SECONDS
+          value: "24"
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        name: install-dependencies
+        resources:
+          limits:
+            cpu: 250m
+            memory: 192Mi
+          requests:
+            cpu: 25m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /deps
+          name: dependencies
+        - mountPath: /tmp
+          name: temporary
+      nodeSelector:
+        kubernetes.io/hostname: s3
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: job-monitor
+      serviceAccountName: job-monitor
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: job-monitor-code
+        name: code
+      - emptyDir: {}
+        name: dependencies
+      - emptyDir: {}
+        name: temporary
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-11-02T18:42:47Z"
+    lastUpdateTime: "2026-11-02T18:42:47Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-11-01T22:41:59Z"
+    lastUpdateTime: "2026-11-02T18:42:47Z"
+    message: ReplicaSet "job-monitor-67966b7478" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 11
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1

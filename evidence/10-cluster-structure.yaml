@@ -1,0 +1,572 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:12Z"
+    labels:
+      kubernetes.io/metadata.name: default
+    name: default
+    resourceVersion: "27"
+    uid: 34c7c459-5814-41d9-98a0-b24553578255
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:12Z"
+    labels:
+      kubernetes.io/metadata.name: kube-node-lease
+    name: kube-node-lease
+    resourceVersion: "33"
+    uid: d54fa397-6c7f-4802-a84d-b2cecfc26bfc
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:12Z"
+    labels:
+      kubernetes.io/metadata.name: kube-public
+    name: kube-public
+    resourceVersion: "18"
+    uid: afb24cac-74c0-4c9c-9a5c-61c4f1b49317
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T14:19:12Z"
+    labels:
+      kubernetes.io/metadata.name: kube-system
+    name: kube-system
+    resourceVersion: "6"
+    uid: 1137b031-288b-4657-aeed-c9e8219a42b2
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T16:35:26Z"
+    labels:
+      kubernetes.io/metadata.name: pattern-app
+    name: pattern-app
+    resourceVersion: "5509"
+    uid: 5910dd36-97e6-4385-8e93-80421df05065
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T15:07:04Z"
+    labels:
+      kubernetes.io/metadata.name: pattern-data
+    name: pattern-data
+    resourceVersion: "1842"
+    uid: 97c82564-046b-4d2d-b41a-ed11cfb56897
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{},"name":"pattern-exec"},"spec":{},"status":{}}
+    creationTimestamp: "2026-11-01T21:59:06Z"
+    labels:
+      kubernetes.io/metadata.name: pattern-exec
+      security-pattern/role: execution
+    name: pattern-exec
+    resourceVersion: "8587"
+    uid: 51375d4a-d6e9-4c49-a502-7154820c0ed1
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T15:06:31Z"
+    labels:
+      kubernetes.io/metadata.name: pattern-jobs
+    name: pattern-jobs
+    resourceVersion: "1819"
+    uid: 9bc0bcb0-6571-4245-b2bc-9b915cba694d
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T15:07:24Z"
+    labels:
+      kubernetes.io/metadata.name: pattern-observability
+    name: pattern-observability
+    resourceVersion: "1858"
+    uid: 9e1abe42-bbde-476b-9697-51276363ebf0
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-11-01T15:06:23Z"
+    labels:
+      kubernetes.io/metadata.name: pattern-system
+    name: pattern-system
+    resourceVersion: "1810"
+    uid: d75173b7-aa16-4beb-a5de-4dbdd1313a1e
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 192.168.50.11
+      flannel.alpha.coreos.com/backend-data: '{"VNI":1,"VtepMAC":"06:0c:d5:8c:f8:5a"}'
+      flannel.alpha.coreos.com/backend-type: vxlan
+      flannel.alpha.coreos.com/kube-subnet-manager: "true"
+      flannel.alpha.coreos.com/public-ip: 192.168.50.11
+      k3s.io/hostname: s1
+      k3s.io/internal-ip: 192.168.50.11
+      k3s.io/node-args: '["agent","--server","https://192.168.50.13:6443","--token","********","--node-name","s1","--node-ip","192.168.50.11","--flannel-iface","enp0s8"]'
+      k3s.io/node-config-hash: TOVMIUNQOBRGJR7F55FVQ5F7HFHC4NGJ7PQHF3G7WPXJVWDD5GRQ====
+      k3s.io/node-env: '{}'
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-11-01T14:19:16Z"
+    finalizers:
+    - wrangler.cattle.io/node
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: k3s
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: s1
+      kubernetes.io/os: linux
+      node.kubernetes.io/instance-type: k3s
+      pattern-role: execution
+    name: s1
+    resourceVersion: "10427"
+    uid: 78b2d099-3ff1-459f-8b0e-44cc8dd46679
+  spec:
+    podCIDR: 10.42.0.0/24
+    podCIDRs:
+    - 10.42.0.0/24
+    providerID: k3s://s1
+  status:
+    addresses:
+    - address: 192.168.50.11
+      type: InternalIP
+    - address: s1
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "29947083753"
+      hugepages-2Mi: "0"
+      memory: 4009928Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 30784420Ki
+      hugepages-2Mi: "0"
+      memory: 4009928Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-11-01T22:44:09Z"
+      lastTransitionTime: "2026-11-01T21:47:58Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-11-01T22:44:09Z"
+      lastTransitionTime: "2026-11-01T21:47:58Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-11-01T22:44:09Z"
+      lastTransitionTime: "2026-11-01T21:47:58Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-11-01T22:44:09Z"
+      lastTransitionTime: "2026-11-01T21:47:58Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - docker.io/library/postgres@sha256:e8a07d2c7579b038938cdba6c539e580e5001caf9ea203d397b5cc83e76bd938
+      - docker.io/library/postgres:16-bookworm
+      sizeBytes: 155149311
+    - names:
+      - docker.io/natsio/nats-box@sha256:dd57687c32199867bfc42823e935174f37754a4281de957d6717469948b5b18b
+      - docker.io/natsio/nats-box:latest
+      sizeBytes: 50130259
+    - names:
+      - docker.io/library/python@sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337
+      - docker.io/library/python:3.12-slim-bookworm
+      sizeBytes: 45283723
+    - names:
+      - docker.io/rancher/mirrored-coredns-coredns@sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286
+      - docker.io/rancher/mirrored-coredns-coredns:1.14.7
+      sizeBytes: 24261571
+    - names:
+      - docker.io/rancher/mirrored-metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0
+      - docker.io/rancher/mirrored-metrics-server:v0.9.0
+      sizeBytes: 23258428
+    - names:
+      - docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f
+      - docker.io/rancher/local-path-provisioner:v0.0.37
+      sizeBytes: 15066012
+    - names:
+      - docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - docker.io/rancher/mirrored-pause:3.10.2
+      sizeBytes: 320805
+    nodeInfo:
+      architecture: amd64
+      bootID: e15c166e-c4a7-4da5-8a85-43bb1d2ace9b
+      containerRuntimeVersion: containerd://2.3.4-k3s1.36
+      kernelVersion: 6.8.0-147-generic
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.5+k3s1
+      machineID: 4c202606889441f1aff6f719c60ae486
+      operatingSystem: linux
+      osImage: Ubuntu 24.04.3 LTS
+      systemUUID: 4ec9147a-0a9a-bc46-8ff9-c0e317654292
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: false
+        userNamespaces: false
+      name: runhcs-wcow-process
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 192.168.50.12
+      flannel.alpha.coreos.com/backend-data: '{"VNI":1,"VtepMAC":"0a:56:0a:6f:3b:59"}'
+      flannel.alpha.coreos.com/backend-type: vxlan
+      flannel.alpha.coreos.com/kube-subnet-manager: "true"
+      flannel.alpha.coreos.com/public-ip: 192.168.50.12
+      k3s.io/hostname: s2
+      k3s.io/internal-ip: 192.168.50.12
+      k3s.io/node-args: '["agent","--server","https://192.168.50.13:6443","--token","********","--node-name","s2","--node-ip","192.168.50.12","--flannel-iface","enp0s8"]'
+      k3s.io/node-config-hash: EHSMZNEFIYDX6DWXCAAEEYHYBVUBGENC7EB5SQBSIRDCXUQZI4XA====
+      k3s.io/node-env: '{}'
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-11-01T14:48:23Z"
+    finalizers:
+    - wrangler.cattle.io/node
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: k3s
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: s2
+      kubernetes.io/os: linux
+      node.kubernetes.io/instance-type: k3s
+      pattern-role: data
+    name: s2
+    resourceVersion: "10279"
+    uid: a6451c42-dba6-4984-868a-23f1aff012c7
+  spec:
+    podCIDR: 10.42.1.0/24
+    podCIDRs:
+    - 10.42.1.0/24
+    providerID: k3s://s2
+  status:
+    addresses:
+    - address: 192.168.50.12
+      type: InternalIP
+    - address: s2
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "29947083753"
+      hugepages-2Mi: "0"
+      memory: 2527960Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 30784420Ki
+      hugepages-2Mi: "0"
+      memory: 2527960Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-11-01T22:41:55Z"
+      lastTransitionTime: "2026-11-01T16:07:31Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-11-01T22:41:55Z"
+      lastTransitionTime: "2026-11-01T16:07:31Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-11-01T22:41:55Z"
+      lastTransitionTime: "2026-11-01T16:07:31Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-11-01T22:41:55Z"
+      lastTransitionTime: "2026-11-01T16:07:31Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - docker.io/library/postgres@sha256:e8a07d2c7579b038938cdba6c539e580e5001caf9ea203d397b5cc83e76bd938
+      - docker.io/library/postgres:16-bookworm
+      sizeBytes: 155149311
+    - names:
+      - docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f
+      - docker.io/rancher/local-path-provisioner:v0.0.37
+      sizeBytes: 15066012
+    - names:
+      - docker.io/library/nats@sha256:823e7f1d6d8ffe3b30dbd73d4a06bbb939acf94929f7fdf224404da7a05bafb5
+      - docker.io/library/nats:2-alpine
+      sizeBytes: 11558083
+    - names:
+      - docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5
+      - docker.io/rancher/mirrored-library-busybox:1.37.0
+      sizeBytes: 2151353
+    - names:
+      - docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - docker.io/rancher/mirrored-pause:3.10.2
+      sizeBytes: 320805
+    nodeInfo:
+      architecture: amd64
+      bootID: aad6ddb7-4eb1-4b04-a937-2766d981e333
+      containerRuntimeVersion: containerd://2.3.4-k3s1.36
+      kernelVersion: 6.8.0-147-generic
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.5+k3s1
+      machineID: 7a5eaa48e1664834b50176a66cf5ed7c
+      operatingSystem: linux
+      osImage: Ubuntu 24.04.3 LTS
+      systemUUID: 1f8eeafe-c1c6-cc4c-b8be-793e201e2574
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: false
+        userNamespaces: false
+      name: runhcs-wcow-process
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 192.168.50.13
+      flannel.alpha.coreos.com/backend-data: '{"VNI":1,"VtepMAC":"1e:eb:aa:a1:4a:97"}'
+      flannel.alpha.coreos.com/backend-type: vxlan
+      flannel.alpha.coreos.com/kube-subnet-manager: "true"
+      flannel.alpha.coreos.com/public-ip: 192.168.50.13
+      k3s.io/hostname: s3
+      k3s.io/internal-ip: 192.168.50.13
+      k3s.io/node-args: '["server","--node-name","s3","--node-ip","192.168.50.13","--advertise-address","192.168.50.13","--flannel-iface","enp0s8","--write-kubeconfig-mode","0600","--tls-san","192.168.50.13","--disable","traefik","--disable","servicelb","--agent-token","********"]'
+      k3s.io/node-config-hash: 6HCSBHVMHI7MD4MXFAQAKXY6UXNTEFBF2ZRRR5CWC6FVALAYDRFQ====
+      k3s.io/node-env: '{}'
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-11-01T15:04:00Z"
+    finalizers:
+    - wrangler.cattle.io/node
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: k3s
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: s3
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: "true"
+      node.kubernetes.io/instance-type: k3s
+      pattern-role: audit-monitoring
+    name: s3
+    resourceVersion: "10358"
+    uid: a8f7d719-525c-4793-bf0a-24ed7fa74dc7
+  spec:
+    podCIDR: 10.42.2.0/24
+    podCIDRs:
+    - 10.42.2.0/24
+    providerID: k3s://s3
+  status:
+    addresses:
+    - address: 192.168.50.13
+      type: InternalIP
+    - address: s3
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "24926813165"
+      hugepages-2Mi: "0"
+      memory: 4009928Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 25623780Ki
+      hugepages-2Mi: "0"
+      memory: 4009928Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-11-01T22:43:23Z"
+      lastTransitionTime: "2026-11-01T15:38:22Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-11-01T22:43:23Z"
+      lastTransitionTime: "2026-11-01T15:38:22Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-11-01T22:43:23Z"
+      lastTransitionTime: "2026-11-01T15:38:22Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-11-01T22:43:23Z"
+      lastTransitionTime: "2026-11-01T15:38:22Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - docker.io/library/postgres@sha256:e8a07d2c7579b038938cdba6c539e580e5001caf9ea203d397b5cc83e76bd938
+      - docker.io/library/postgres:16-bookworm
+      sizeBytes: 155149311
+    - names:
+      - docker.io/natsio/nats-box@sha256:dd57687c32199867bfc42823e935174f37754a4281de957d6717469948b5b18b
+      - docker.io/natsio/nats-box:latest
+      sizeBytes: 50130259
+    - names:
+      - docker.io/library/python@sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337
+      - docker.io/library/python:3.12-slim-bookworm
+      sizeBytes: 45283723
+    - names:
+      - docker.io/rancher/mirrored-coredns-coredns@sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286
+      - docker.io/rancher/mirrored-coredns-coredns:1.14.7
+      sizeBytes: 24261571
+    - names:
+      - docker.io/rancher/mirrored-metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0
+      - docker.io/rancher/mirrored-metrics-server:v0.9.0
+      sizeBytes: 23258428
+    - names:
+      - docker.io/library/nats@sha256:823e7f1d6d8ffe3b30dbd73d4a06bbb939acf94929f7fdf224404da7a05bafb5
+      - docker.io/library/nats:2-alpine
+      sizeBytes: 11558083
+    - names:
+      - docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5
+      - docker.io/rancher/mirrored-library-busybox:1.37.0
+      sizeBytes: 2151353
+    - names:
+      - docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - docker.io/rancher/mirrored-pause:3.10.2
+      sizeBytes: 320805
+    nodeInfo:
+      architecture: amd64
+      bootID: cf68d7a5-0c30-404a-aa15-772cf8ef9a81
+      containerRuntimeVersion: containerd://2.3.4-k3s1.36
+      kernelVersion: 6.8.0-147-generic
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.5+k3s1
+      machineID: 424c80116bba43f1adeb53ca73bb826f
+      operatingSystem: linux
+      osImage: Ubuntu 24.04.3 LTS
+      systemUUID: 88cdedb5-7528-4543-8686-8f8d016be42d
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: false
+        userNamespaces: false
+      name: runhcs-wcow-process
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,24 @@
+2026-11-01T22:37:51+00:00
+
+NAME   STATUS   ROLES           AGE     VERSION
+s1     Ready    <none>          8h      v1.36.5+k3s1
+s2     Ready    <none>          7h49m   v1.36.5+k3s1
+s3     Ready    control-plane   7h33m   v1.36.5+k3s1
+
+NAMESPACE               NAME                                              READY   STATUS      RESTARTS        AGE
+kube-system             coredns-7cfb7bc9c7-hwmf4                          1/1     Running     1 (5h14m ago)   6h26m
+kube-system             local-path-provisioner-77b9867795-zjmgd           1/1     Running     1 (51m ago)     6h26m
+kube-system             metrics-server-6dc596dfb8-mzb6j                   1/1     Running     1 (5h14m ago)   6h26m
+pattern-app             data-service-5c96c68b55-gz47z                     2/2     Running     0               42m
+pattern-app             job-controller-586b64548b-4m9rs                   1/1     Running     0               28m
+pattern-data            db1-s2-0                                          1/1     Running     1 (51m ago)     6h57m
+pattern-exec            exec-68d4654e-9cc4-4164-be99-999ab933adce-54qpk   0/1     Completed   0               2m48s
+pattern-observability   audit-bus-s3-0                                    1/1     Running     1 (5h14m ago)   5h37m
+pattern-observability   audit-service-6cb89ffdc6-g64nb                    1/1     Running     1 (52m ago)     5h30m
+
+NAME                      POD-SELECTOR   AGE
+db1-from-data-service     app=db1-s2     6h2m
+db1-from-job-controller   app=db1-s2     35m
+
+NAME                        POD-SELECTOR            AGE
+isolated-executor-network   app=isolated-executor   6m35s

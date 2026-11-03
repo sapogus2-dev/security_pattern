@@ -1,0 +1,132 @@
+import hashlib
+import json
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from kube import KubernetesError, launch_executor
+from store import DataServiceUnavailable, mark_job_failed
+
+
+EXPECTED_NODE = "s1"
+EXPECTED_POLICY = "ubi195-lab-v1"
+MAX_PERMIT_AGE = 30
+MAX_BODY = 524288
+
+
+class Rejected(ValueError):
+    def __init__(self, reason, status=400):
+        super().__init__(reason)
+        self.reason = reason
+        self.status = status
+
+
+def verify_permit(admitted):
+    expected = {"job_id", "owner_id", "object_sha256", "content", "permit"}
+    if type(admitted) is not dict or set(admitted) != expected:
+        raise Rejected("invalid_admitted_fields")
+    permit = admitted["permit"]
+    if type(permit) is not dict or "digest" not in permit:
+        raise Rejected("invalid_permit")
+    unsigned = dict(permit)
+    supplied_digest = unsigned.pop("digest")
+    canonical = json.dumps(
+        unsigned,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    expected_digest = hashlib.sha256(canonical).hexdigest()
+    if supplied_digest != expected_digest:
+        raise Rejected("invalid_permit_digest")
+    content_hash = hashlib.sha256(admitted["content"].encode("utf-8")).hexdigest()
+    if content_hash != admitted["object_sha256"]:
+        raise Rejected("object_changed_after_admission")
+    if permit.get("owner_id") != admitted["owner_id"]:
+        raise Rejected("permit_owner_mismatch")
+    if permit.get("object_sha256") != admitted["object_sha256"]:
+        raise Rejected("permit_object_mismatch")
+    if permit.get("node") != EXPECTED_NODE:
+        raise Rejected("permit_node_mismatch")
+    if permit.get("policy_version") != EXPECTED_POLICY:
+        raise Rejected("permit_policy_mismatch")
+    try:
+        checked_at = datetime.fromisoformat(permit["checked_at"])
+        if checked_at.tzinfo is None:
+            raise ValueError
+    except (KeyError, TypeError, ValueError) as error:
+        raise Rejected("invalid_permit_time") from error
+    age = (datetime.now(timezone.utc) - checked_at.astimezone(timezone.utc)).total_seconds()
+    if age < -5 or age > MAX_PERMIT_AGE:
+        raise Rejected("stale_permit")
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def reply(self, status, value):
+        raw = json.dumps(value, separators=(",", ":")).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def read_body(self):
+        values = self.headers.get_all("Content-Length") or []
+        if len(values) != 1:
+            raise Rejected("invalid_content_length")
+        size = int(values[0])
+        if not 0 < size <= MAX_BODY:
+            raise Rejected("invalid_body_size", 413)
+        return json.loads(self.rfile.read(size))
+
+    def do_GET(self):
+        if self.path == "/healthz":
+            self.reply(200, {"status": "ok"})
+        else:
+            self.reply(404, {"error": "not_found"})
+
+    def do_POST(self):
+        import os
+        expected = "Bearer " + os.environ["ADMISSION_JOB_MANAGER_TOKEN"]
+        if self.headers.get("Authorization", "") != expected:
+            self.reply(401, {"error": "unauthorized"})
+            return
+        if self.path != "/v1/jobs/start":
+            self.reply(404, {"error": "not_found"})
+            return
+        try:
+            admitted = self.read_body()
+            verify_permit(admitted)
+            executor_name = launch_executor(admitted)
+        except Rejected as error:
+            self.reply(error.status, {"error": error.reason})
+            return
+        except (ValueError, UnicodeError):
+            self.reply(400, {"error": "invalid_json"})
+            return
+        except KubernetesError:
+            try:
+                mark_job_failed(
+                    admitted["job_id"],
+                    admitted["owner_id"],
+                    "executor_start_failed",
+                )
+            except DataServiceUnavailable:
+                pass
+            self.reply(503, {"error": "executor_start_failed"})
+            return
+        self.reply(
+            202,
+            {
+                "job_id": admitted["job_id"],
+                "status": "accepted",
+                "executor": executor_name,
+            },
+        )
+
+
+if __name__ == "__main__":
+    ThreadingHTTPServer(("0.0.0.0", 8080), Handler).serve_forever()

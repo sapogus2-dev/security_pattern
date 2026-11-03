@@ -1,0 +1,1057 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"admission-egress","namespace":"pattern-app"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8082,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"data-service"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"job-manager"}}}]},{"ports":[{"port":8081,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-system"}},"podSelector":{"matchLabels":{"app":"node-control"}}}]}],"podSelector":{"matchLabels":{"app":"admission"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:33:51Z"
+    generation: 1
+    name: admission-egress
+    namespace: pattern-app
+    resourceVersion: "31918"
+    uid: 3a0d4705-0d81-4583-b42e-1a6bde3df896
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8082
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: data-service
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: job-manager
+    - ports:
+      - port: 8081
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-system
+        podSelector:
+          matchLabels:
+            app: node-control
+    podSelector:
+      matchLabels:
+        app: admission
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"admission-from-gateway","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"gateway"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"admission"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T16:09:42Z"
+    generation: 1
+    name: admission-from-gateway
+    namespace: pattern-app
+    resourceVersion: "21645"
+    uid: f1322a41-b1c8-47ec-91c6-c9da4d38351c
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: gateway
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: admission
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"admission-from-gateway-explicit","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"gateway"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"admission"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: admission-from-gateway-explicit
+    namespace: pattern-app
+    resourceVersion: "29724"
+    uid: 329ff09e-258d-400f-88cd-d3e04b55cdab
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: gateway
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: admission
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"data-service-egress","namespace":"pattern-app"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-data"}},"podSelector":{"matchLabels":{"app":"db1-s2"}}}]},{"ports":[{"port":4222,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-observability"}},"podSelector":{"matchLabels":{"app":"audit-bus-s3"}}}]}],"podSelector":{"matchLabels":{"app":"data-service"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:34:02Z"
+    generation: 1
+    name: data-service-egress
+    namespace: pattern-app
+    resourceVersion: "31936"
+    uid: 798444de-313d-41d2-b6ad-4fe16659c273
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-data
+        podSelector:
+          matchLabels:
+            app: db1-s2
+    - ports:
+      - port: 4222
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-observability
+        podSelector:
+          matchLabels:
+            app: audit-bus-s3
+    podSelector:
+      matchLabels:
+        app: data-service
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"data-service-from-dashboard","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"security-pattern/zone":"observability"}},"podSelector":{"matchLabels":{"app":"security-dashboard"}}}],"ports":[{"port":8082,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"data-service"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T15:27:48Z"
+    generation: 1
+    name: data-service-from-dashboard
+    namespace: pattern-app
+    resourceVersion: "19725"
+    uid: 05ecfae6-9c41-4a30-8e5f-5df1549af4db
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            security-pattern/zone: observability
+        podSelector:
+          matchLabels:
+            app: security-dashboard
+      ports:
+      - port: 8082
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: data-service
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"data-service-from-split-control","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"admission"}}},{"podSelector":{"matchLabels":{"app":"job-manager"}}}],"ports":[{"port":8082,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"data-service"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T16:09:42Z"
+    generation: 1
+    name: data-service-from-split-control
+    namespace: pattern-app
+    resourceVersion: "21668"
+    uid: ce75a5da-546a-46ca-a17b-aa3e333104c5
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: admission
+      - podSelector:
+          matchLabels:
+            app: job-manager
+      ports:
+      - port: 8082
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: data-service
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"data-service-ingress","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"job-controller"}}}],"ports":[{"port":8082,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-observability"}},"podSelector":{"matchLabels":{"app":"job-monitor"}}}],"ports":[{"port":8082,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"data-service"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T14:25:21Z"
+    generation: 2
+    name: data-service-ingress
+    namespace: pattern-app
+    resourceVersion: "23360"
+    uid: efe8d010-d847-4eb3-aff6-2e4b22008c11
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: job-controller
+      ports:
+      - port: 8082
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-observability
+        podSelector:
+          matchLabels:
+            app: job-monitor
+      ports:
+      - port: 8082
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: data-service
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"data-service-results-from-job-manager","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"job-manager"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"data-service"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T16:48:58Z"
+    generation: 1
+    name: data-service-results-from-job-manager
+    namespace: pattern-app
+    resourceVersion: "23375"
+    uid: ac825b74-5e87-4098-a6c1-9192263b977f
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: job-manager
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: data-service
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-egress","namespace":"pattern-app"},"spec":{"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:34:02Z"
+    generation: 1
+    name: default-deny-egress
+    namespace: pattern-app
+    resourceVersion: "31938"
+    uid: 579902ae-bf60-4c4e-b7ca-3d5b7d5fdf8d
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-ingress","namespace":"pattern-app"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: pattern-app
+    resourceVersion: "29722"
+    uid: b718886e-4c9c-45cb-9b87-565d6c5ae412
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"gateway-egress","namespace":"pattern-app"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"admission"}}}]}],"podSelector":{"matchLabels":{"app":"gateway"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:33:51Z"
+    generation: 1
+    name: gateway-egress
+    namespace: pattern-app
+    resourceVersion: "31917"
+    uid: 721a5213-1b81-4f96-9686-cc2feb127ba6
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: admission
+    podSelector:
+      matchLabels:
+        app: gateway
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"gateway-external-ingress","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"ipBlock":{"cidr":"192.168.50.0/24"}},{"ipBlock":{"cidr":"192.168.60.0/24"}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"gateway"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: gateway-external-ingress
+    namespace: pattern-app
+    resourceVersion: "29723"
+    uid: ed4b080f-3068-484b-8050-f3555b103f08
+  spec:
+    ingress:
+    - from:
+      - ipBlock:
+          cidr: 192.168.50.0/24
+      - ipBlock:
+          cidr: 192.168.60.0/24
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: gateway
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"job-manager-egress","namespace":"pattern-app"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"data-service"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"10.43.0.1/32"}}]},{"ports":[{"port":6443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"192.168.50.13/32"}}]}],"podSelector":{"matchLabels":{"app":"job-manager"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:33:51Z"
+    generation: 1
+    name: job-manager-egress
+    namespace: pattern-app
+    resourceVersion: "31919"
+    uid: 33b338b1-a554-4fed-8efd-7e25999f0d2e
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: data-service
+    - ports:
+      - port: 443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 10.43.0.1/32
+    - ports:
+      - port: 6443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 192.168.50.13/32
+    podSelector:
+      matchLabels:
+        app: job-manager
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"job-manager-from-admission","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"admission"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"job-manager"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T16:09:42Z"
+    generation: 1
+    name: job-manager-from-admission
+    namespace: pattern-app
+    resourceVersion: "21658"
+    uid: ceeed147-35da-40c3-88ad-2585a713aee7
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: admission
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: job-manager
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"job-manager-from-collector","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-exec"}},"podSelector":{"matchLabels":{"app":"isolated-executor"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"job-manager"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T16:48:51Z"
+    generation: 1
+    name: job-manager-from-collector
+    namespace: pattern-app
+    resourceVersion: "23373"
+    uid: be30de8f-7b4a-4879-95f0-7bdf1681ef52
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-exec
+        podSelector:
+          matchLabels:
+            app: isolated-executor
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: job-manager
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"job-manager-from-reaction","namespace":"pattern-app"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-observability"}},"podSelector":{"matchLabels":{"app":"reaction-service"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"job-manager"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T17:32:45Z"
+    generation: 1
+    name: job-manager-from-reaction
+    namespace: pattern-app
+    resourceVersion: "25423"
+    uid: 6b2b3f55-acfc-436b-81fb-d910daa4ecf2
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-observability
+        podSelector:
+          matchLabels:
+            app: reaction-service
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: job-manager
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"db1-from-data-service","namespace":"pattern-data"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"data-service"}}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"db1-s2"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-01T16:35:51Z"
+    generation: 1
+    name: db1-from-data-service
+    namespace: pattern-data
+    resourceVersion: "5526"
+    uid: 6a08cb3c-744c-4095-aa78-0f6b11dcd81b
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: data-service
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: db1-s2
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-egress","namespace":"pattern-data"},"spec":{"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:33:51Z"
+    generation: 1
+    name: default-deny-egress
+    namespace: pattern-data
+    resourceVersion: "31915"
+    uid: eb34eb51-36f1-4c94-9422-5a1ae2dd9948
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-ingress","namespace":"pattern-data"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: pattern-data
+    resourceVersion: "29725"
+    uid: 09976514-3a9e-4741-a634-f9d29a5cfef1
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-egress","namespace":"pattern-exec"},"spec":{"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:33:51Z"
+    generation: 1
+    name: default-deny-egress
+    namespace: pattern-exec
+    resourceVersion: "31914"
+    uid: 9cb8d5ee-f0dc-4efb-8020-c079c2a7b109
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-ingress","namespace":"pattern-exec"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: pattern-exec
+    resourceVersion: "29726"
+    uid: e81e8256-3397-4583-adc1-20abf54bc4da
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"isolated-executor-network","namespace":"pattern-exec"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"job-manager"}}}]}],"ingress":[],"podSelector":{"matchLabels":{"app":"isolated-executor"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-11-01T22:31:17Z"
+    generation: 3
+    name: isolated-executor-network
+    namespace: pattern-exec
+    resourceVersion: "23367"
+    uid: 112a96a9-c8a4-4d76-adbe-34f4f457320f
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: job-manager
+    podSelector:
+      matchLabels:
+        app: isolated-executor
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"audit-bus-clients","namespace":"pattern-observability"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"data-service"}}},{"podSelector":{"matchLabels":{"app":"audit-service"}}}],"ports":[{"port":4222,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"audit-bus-s3"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: audit-bus-clients
+    namespace: pattern-observability
+    resourceVersion: "29729"
+    uid: a4cd0caa-6788-43e9-afe6-9df1c5c971ca
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: data-service
+      - podSelector:
+          matchLabels:
+            app: audit-service
+      ports:
+      - port: 4222
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: audit-bus-s3
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"audit-bus-deny-egress","namespace":"pattern-observability"},"spec":{"podSelector":{"matchLabels":{"app":"audit-bus-s3"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:14:40Z"
+    generation: 1
+    name: audit-bus-deny-egress
+    namespace: pattern-observability
+    resourceVersion: "30657"
+    uid: 0d7f842a-dd0d-4ca8-ba2a-dadac3a6332d
+  spec:
+    podSelector:
+      matchLabels:
+        app: audit-bus-s3
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"audit-service-egress","namespace":"pattern-observability"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":4222,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"audit-bus-s3"}}}]}],"podSelector":{"matchLabels":{"app":"audit-service"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:34:02Z"
+    generation: 1
+    name: audit-service-egress
+    namespace: pattern-observability
+    resourceVersion: "31937"
+    uid: e3711f2b-45c5-4e19-9f74-93981cd5790b
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 4222
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: audit-bus-s3
+    podSelector:
+      matchLabels:
+        app: audit-service
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"dashboard-external-ingress","namespace":"pattern-observability"},"spec":{"ingress":[{"from":[{"ipBlock":{"cidr":"192.168.50.0/24"}},{"ipBlock":{"cidr":"192.168.60.0/24"}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"security-dashboard"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: dashboard-external-ingress
+    namespace: pattern-observability
+    resourceVersion: "29728"
+    uid: a26f118c-fd73-4d43-b0b3-cc6507cb5b40
+  spec:
+    ingress:
+    - from:
+      - ipBlock:
+          cidr: 192.168.50.0/24
+      - ipBlock:
+          cidr: 192.168.60.0/24
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: security-dashboard
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-egress","namespace":"pattern-observability"},"spec":{"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:34:02Z"
+    generation: 1
+    name: default-deny-egress
+    namespace: pattern-observability
+    resourceVersion: "31939"
+    uid: bfbb1545-804a-4b6e-932c-b9f4499d17e6
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-ingress","namespace":"pattern-observability"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: pattern-observability
+    resourceVersion: "29727"
+    uid: 15f0fe24-f4ca-48e9-b8c3-4b043d27cc39
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"job-monitor-egress","namespace":"pattern-observability"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8082,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"data-service"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"reaction-service"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"10.43.0.1/32"}}]},{"ports":[{"port":6443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"192.168.50.13/32"}}]}],"podSelector":{"matchLabels":{"app":"job-monitor"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:14:40Z"
+    generation: 1
+    name: job-monitor-egress
+    namespace: pattern-observability
+    resourceVersion: "30654"
+    uid: ba2deb5c-cfcc-4756-9e5c-30a592937eb9
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8082
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: data-service
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: reaction-service
+    - ports:
+      - port: 443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 10.43.0.1/32
+    - ports:
+      - port: 6443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 192.168.50.13/32
+    podSelector:
+      matchLabels:
+        app: job-monitor
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"reaction-from-monitor","namespace":"pattern-observability"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"job-monitor"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"reaction-service"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: reaction-from-monitor
+    namespace: pattern-observability
+    resourceVersion: "29730"
+    uid: 536d2151-a44a-44b2-8365-6ba26dbe3ef4
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: job-monitor
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: reaction-service
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"reaction-service-egress","namespace":"pattern-observability"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"job-manager"}}}]}],"podSelector":{"matchLabels":{"app":"reaction-service"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:14:40Z"
+    generation: 1
+    name: reaction-service-egress
+    namespace: pattern-observability
+    resourceVersion: "30655"
+    uid: 6821a8b5-ea9c-4a71-8322-ce9344b6e950
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: job-manager
+    podSelector:
+      matchLabels:
+        app: reaction-service
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"security-dashboard-egress","namespace":"pattern-observability"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8082,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"data-service"}}}]}],"podSelector":{"matchLabels":{"app":"security-dashboard"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:14:40Z"
+    generation: 1
+    name: security-dashboard-egress
+    namespace: pattern-observability
+    resourceVersion: "30656"
+    uid: 7ca0c9ec-6bc9-43d9-9403-0c2ec864e346
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8082
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: data-service
+    podSelector:
+      matchLabels:
+        app: security-dashboard
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-egress","namespace":"pattern-system"},"spec":{"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-02T19:33:51Z"
+    generation: 1
+    name: default-deny-egress
+    namespace: pattern-system
+    resourceVersion: "31916"
+    uid: cff308f2-de4f-4ae9-8e10-e1eecf8f65e9
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-ingress","namespace":"pattern-system"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T18:58:40Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: pattern-system
+    resourceVersion: "29731"
+    uid: 3a5a5b4e-a2f2-48ce-81bb-a84d9b231c9c
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"node-control-from-admission","namespace":"pattern-system"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"admission"}}}],"ports":[{"port":8081,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"node-control"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T16:09:42Z"
+    generation: 1
+    name: node-control-from-admission
+    namespace: pattern-system
+    resourceVersion: "21670"
+    uid: 7cf0cd95-6b83-4859-90bc-c9a979719858
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: admission
+      ports:
+      - port: 8081
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: node-control
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"node-control-from-controller","namespace":"pattern-system"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"pattern-app"}},"podSelector":{"matchLabels":{"app":"job-controller"}}}],"ports":[{"port":8081,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"node-control"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-02T14:03:12Z"
+    generation: 1
+    name: node-control-from-controller
+    namespace: pattern-system
+    resourceVersion: "15670"
+    uid: 121c0725-fb80-4ea9-a598-5981b4fee303
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: pattern-app
+        podSelector:
+          matchLabels:
+            app: job-controller
+      ports:
+      - port: 8081
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: node-control
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

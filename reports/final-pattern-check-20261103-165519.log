@@ -1,0 +1,110 @@
+
+============================================================
+1. Наличие файлов сертификатов
+============================================================
+PASS: Файл существует: /home/student/security-pattern/pki/ca.crt
+PASS: Файл существует: /home/student/security-pattern/pki/valid-client.crt
+PASS: Файл существует: /home/student/security-pattern/pki/valid-client.key
+
+============================================================
+2. Состояние узлов Kubernetes
+============================================================
+NAME   STATUS   ROLES           AGE    VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+s1     Ready    <none>          2d2h   v1.36.5+k3s1   192.168.50.11   <none>        Ubuntu 24.04.3 LTS   6.8.0-147-generic (amd64)   containerd://2.3.4-k3s1.36
+s2     Ready    <none>          2d2h   v1.36.5+k3s1   192.168.50.12   <none>        Ubuntu 24.04.3 LTS   6.8.0-147-generic (amd64)   containerd://2.3.4-k3s1.36
+s3     Ready    control-plane   2d1h   v1.36.5+k3s1   192.168.50.13   <none>        Ubuntu 24.04.3 LTS   6.8.0-147-generic (amd64)   containerd://2.3.4-k3s1.36
+PASS: Все узлы имеют статус Ready
+
+============================================================
+3. Состояние рабочих Pod
+============================================================
+NAMESPACE               NAME                                      READY   STATUS    RESTARTS        AGE    IP            NODE   NOMINATED NODE   READINESS GATES
+kube-system             coredns-7cfb7bc9c7-hwmf4                  1/1     Running   5 (3h24m ago)   2d     10.42.2.70    s3     <none>           <none>
+kube-system             local-path-provisioner-77b9867795-zjmgd   1/1     Running   5 (3m34s ago)   2d     10.42.1.15    s2     <none>           <none>
+kube-system             metrics-server-6dc596dfb8-mzb6j           1/1     Running   5 (3h24m ago)   2d     10.42.2.71    s3     <none>           <none>
+pattern-app             admission-7b4bb6d74c-6bcrr                1/1     Running   3 (3m32s ago)   21h    10.42.0.107   s1     <none>           <none>
+pattern-app             data-service-584cdff447-58bp8             3/3     Running   9 (3m32s ago)   21h    10.42.0.109   s1     <none>           <none>
+pattern-app             gateway-5ff567ddc5-hnvzt                  1/1     Running   3 (3m32s ago)   24h    10.42.0.106   s1     <none>           <none>
+pattern-app             job-manager-69786744d6-gbtw5              1/1     Running   3 (3m32s ago)   22h    10.42.0.108   s1     <none>           <none>
+pattern-data            db1-s2-0                                  1/1     Running   5 (3m34s ago)   2d1h   10.42.1.16    s2     <none>           <none>
+pattern-observability   audit-bus-s3-0                            1/1     Running   5 (3h24m ago)   47h    10.42.2.75    s3     <none>           <none>
+pattern-observability   audit-service-7dfcd758d7-tdjr7            1/1     Running   3 (3m56s ago)   21h    10.42.2.72    s3     <none>           <none>
+pattern-observability   job-monitor-6c98d8f9b5-gm6r5              1/1     Running   3 (3m56s ago)   21h    10.42.2.74    s3     <none>           <none>
+pattern-observability   reaction-service-666989949d-p9rbl         1/1     Running   4 (3m56s ago)   21h    10.42.2.73    s3     <none>           <none>
+pattern-observability   security-dashboard-5b6f54d884-8whjc       1/1     Running   3 (3m56s ago)   21h    10.42.2.76    s3     <none>           <none>
+pattern-system          node-control-758fd7dbc4-j9vcc             1/1     Running   3 (3m32s ago)   26h    10.42.0.105   s1     <none>           <none>
+PASS: Все Pod находятся в допустимом состоянии
+
+============================================================
+4. Проверка Gateway с валидным сертификатом
+============================================================
+{"status":"ok"}
+PASS: Gateway доступен валидному клиенту
+
+============================================================
+5. Проверка обязательного клиентского сертификата
+============================================================
+curl: (56) OpenSSL SSL_read: OpenSSL/3.0.13: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0
+curl_exit=56
+PASS: Запрос без клиентского сертификата отклонён
+
+============================================================
+6. Проверка RBAC
+============================================================
+job-manager create jobs: yes
+admission create jobs: no
+gateway create jobs: no
+PASS: RBAC соответствует разделению обязанностей
+
+============================================================
+7. Валидное задание
+============================================================
+{"job_id":"9c08cc9a-e5a2-474d-b136-d4ea334da2db","status":"accepted","executor":"exec-9c08cc9a-e5a2-474d-b136-d4ea334da2db"}
+PASS: Валидное задание принято: 9c08cc9a-e5a2-474d-b136-d4ea334da2db
+job.batch/exec-9c08cc9a-e5a2-474d-b136-d4ea334da2db condition met
+PASS: Kubernetes Job валидного задания завершён
+DB result: completed|true
+PASS: Результат валидного задания сохранён
+  event_type  | delivered |    source    | decision | reason 
+--------------+-----------+--------------+----------+--------
+ job_admitted | t         | data-service | allowed  | 
+ result_saved | t         | data-service | allowed  | 
+(2 rows)
+
+
+============================================================
+8. Невалидный тип содержимого
+============================================================
+{"error":"unsupported_content_type"}
+PASS: Невалидный тип объекта отклонён HTTP 415
+
+============================================================
+9. Попытка сетевого доступа Executor
+============================================================
+{"job_id":"ddbbda4e-f213-43cf-91b9-57d01f23c91e","status":"accepted","executor":"exec-ddbbda4e-f213-43cf-91b9-57d01f23c91e"}
+PASS: Контролируемое атакующее задание принято: ddbbda4e-f213-43cf-91b9-57d01f23c91e
+Ожидание статуса failed: попытка 1, сейчас: result_check
+PASS: Атакующее задание переведено в failed
+Attack DB result: failed|false
+Attack reason: seccomp_socket_denied
+PASS: Seccomp заблокировал сетевой вызов Executor
+
+============================================================
+10. Audit Bus
+============================================================
+{"status":"ok"}
+PASS: NATS JetStream работает
+
+============================================================
+11. Dashboard
+============================================================
+{"status":"ok"}
+PASS: Security Dashboard работает
+
+============================================================
+Итог
+============================================================
+PASS: 17
+FAIL: 0
+REPORT: /home/student/security-pattern/reports/final-pattern-check-20261103-165519.log
+FINAL RESULT: PATTERN CHECK PASSED

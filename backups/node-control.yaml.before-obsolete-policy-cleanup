@@ -1,0 +1,132 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-control
+  namespace: pattern-system
+spec:
+  selector:
+    app: node-control
+  ports:
+    - name: http
+      port: 8081
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-control
+  namespace: pattern-system
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: node-control
+  template:
+    metadata:
+      labels:
+        app: node-control
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: s1
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: node-control
+          image: python:3.12-slim-bookworm
+          command: ["python", "-u", "/app/main.py"]
+          ports:
+            - name: http
+              containerPort: 8081
+          env:
+            - name: NODE_NAME
+              value: s1
+            - name: NODE_CONTROL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: node-control-auth
+                  key: NODE_CONTROL_TOKEN
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 96Mi
+          volumeMounts:
+            - name: code
+              mountPath: /app
+              readOnly: true
+            - name: vulnerabilities
+              mountPath: /host/vulnerabilities
+              readOnly: true
+            - name: aslr
+              mountPath: /host/randomize_va_space
+              readOnly: true
+            - name: cpuinfo
+              mountPath: /host/cpuinfo
+              readOnly: true
+      volumes:
+        - name: code
+          configMap:
+            name: node-control-code
+        - name: vulnerabilities
+          hostPath:
+            path: /sys/devices/system/cpu/vulnerabilities
+            type: Directory
+        - name: aslr
+          hostPath:
+            path: /proc/sys/kernel/randomize_va_space
+            type: File
+        - name: cpuinfo
+          hostPath:
+            path: /proc/cpuinfo
+            type: File
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: node-control-from-controller
+  namespace: pattern-system
+spec:
+  podSelector:
+    matchLabels:
+      app: node-control
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: pattern-app
+          podSelector:
+            matchLabels:
+              app: job-controller
+      ports:
+        - protocol: TCP
+          port: 8081

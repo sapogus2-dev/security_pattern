@@ -1,0 +1,272 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"data-service","namespace":"pattern-app"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"data-service"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"data-service"}},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["python","-u","/app/main.py"],"env":[{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"}],"envFrom":[{"secretRef":{"name":"data-service-db"}},{"secretRef":{"name":"data-api-auth"}}],"image":"python:3.12-slim-bookworm","name":"api","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":5,"periodSeconds":10,"timeoutSeconds":8},"resources":{"limits":{"cpu":"300m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true}]},{"command":["python","-u","/app/outbox.py"],"env":[{"name":"PYTHONPATH","value":"/deps"},{"name":"PYTHONDONTWRITEBYTECODE","value":"1"},{"name":"NATS_URL","value":"nats://audit-bus.pattern-observability.svc.cluster.local:4222"}],"envFrom":[{"secretRef":{"name":"data-service-db"}},{"secretRef":{"name":"audit-publisher-auth"}}],"image":"python:3.12-slim-bookworm","name":"outbox","resources":{"limits":{"cpu":"250m","memory":"192Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/app","name":"code","readOnly":true},{"mountPath":"/deps","name":"dependencies","readOnly":true}]}],"initContainers":[{"args":["install","--no-cache-dir","--disable-pip-version-check","--target=/deps","psycopg[binary]==3.2.3","nats-py==2.13.0"],"command":["python","-m","pip"],"env":[{"name":"HOME","value":"/tmp"}],"image":"python:3.12-slim-bookworm","name":"install-dependencies","resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/deps","name":"dependencies"},{"mountPath":"/tmp","name":"temporary"}]}],"nodeSelector":{"kubernetes.io/hostname":"s1"},"securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"volumes":[{"configMap":{"name":"data-service-code"},"name":"code"},{"emptyDir":{},"name":"dependencies"},{"emptyDir":{},"name":"temporary"}]}}}}
+  creationTimestamp: "2026-11-01T17:14:24Z"
+  generation: 13
+  name: data-service
+  namespace: pattern-app
+  resourceVersion: "27992"
+  uid: 6d3b3fe8-7ef6-4c56-a416-47c13f20a85c
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: data-service
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-11-02T18:24:53Z"
+      labels:
+        app: data-service
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - python
+        - -u
+        - /app/internal_api.py
+        env:
+        - name: PYTHONPATH
+          value: /deps
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        - name: HOME
+          value: /tmp
+        envFrom:
+        - secretRef:
+            name: data-service-db
+        - secretRef:
+            name: data-internal-auth
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: internal
+            scheme: HTTP
+          initialDelaySeconds: 20
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: internal-api
+        ports:
+        - containerPort: 8082
+          name: internal
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: internal
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 250m
+            memory: 192Mi
+          requests:
+            cpu: 25m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /app
+          name: code
+          readOnly: true
+        - mountPath: /deps
+          name: dependencies
+          readOnly: true
+        - mountPath: /tmp
+          name: temporary
+      - command:
+        - python
+        - -u
+        - /app/main.py
+        env:
+        - name: PYTHONPATH
+          value: /deps
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        envFrom:
+        - secretRef:
+            name: data-service-db
+        - secretRef:
+            name: data-api-auth
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        name: api
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 8
+        resources:
+          limits:
+            cpu: 300m
+            memory: 192Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /app
+          name: code
+          readOnly: true
+        - mountPath: /deps
+          name: dependencies
+          readOnly: true
+      - command:
+        - python
+        - -u
+        - /app/outbox.py
+        env:
+        - name: PYTHONPATH
+          value: /deps
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        - name: NATS_URL
+          value: nats://audit-bus.pattern-observability.svc.cluster.local:4222
+        envFrom:
+        - secretRef:
+            name: data-service-db
+        - secretRef:
+            name: audit-publisher-auth
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        name: outbox
+        resources:
+          limits:
+            cpu: 250m
+            memory: 192Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /app
+          name: code
+          readOnly: true
+        - mountPath: /deps
+          name: dependencies
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      initContainers:
+      - args:
+        - install
+        - --no-cache-dir
+        - --disable-pip-version-check
+        - --target=/deps
+        - psycopg[binary]==3.2.3
+        - nats-py==2.13.0
+        command:
+        - python
+        - -m
+        - pip
+        env:
+        - name: HOME
+          value: /tmp
+        image: python:3.12-slim-bookworm
+        imagePullPolicy: IfNotPresent
+        name: install-dependencies
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /deps
+          name: dependencies
+        - mountPath: /tmp
+          name: temporary
+      nodeSelector:
+        kubernetes.io/hostname: s1
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: data-service-code
+        name: code
+      - emptyDir: {}
+        name: dependencies
+      - emptyDir: {}
+        name: temporary
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-11-02T18:25:54Z"
+    lastUpdateTime: "2026-11-02T18:25:54Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-11-02T15:12:07Z"
+    lastUpdateTime: "2026-11-02T18:25:54Z"
+    message: ReplicaSet "data-service-5dc5577754" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 13
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1

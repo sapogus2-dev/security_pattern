@@ -1,0 +1,78 @@
+import hashlib
+import json
+import os
+
+
+INPUT_FILE = "/input/object.txt"
+OUTPUT_FILE = "/output/result.json"
+MAX_RESULT_SIZE = 32768
+
+
+def main():
+    with open(INPUT_FILE, "rb") as source:
+        raw = source.read()
+
+    expected_hash = os.environ["OBJECT_SHA256"]
+    actual_hash = hashlib.sha256(raw).hexdigest()
+    if actual_hash != expected_hash:
+        raise RuntimeError("input_hash_mismatch")
+
+    text = raw.decode("utf-8")
+
+    # Контролируемая имитация вредоносного поведения.
+    if text.strip() == "LAB_ATTACK_CPU_EXHAUSTION":
+        print("simulated_cpu_exhaustion_started", flush=True)
+        while True:
+            hashlib.sha256(raw).digest()
+
+    summary = json.dumps(
+        {
+            "characters": len(text),
+            "lines": len(text.splitlines()),
+            "words": len(text.split()),
+            "sha256": actual_hash,
+        },
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+    if len(summary.encode("utf-8")) > MAX_RESULT_SIZE:
+        raise RuntimeError("result_too_large")
+
+    result = {
+        "job_id": os.environ["JOB_ID"],
+        "owner_id": os.environ["OWNER_ID"],
+        "object_sha256": actual_hash,
+        "summary": summary,
+    }
+
+    encoded = json.dumps(
+        result,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+
+    descriptor = os.open(
+        OUTPUT_FILE,
+        os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+        0o600,
+    )
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            output.write(encoded)
+            output.flush()
+            os.fsync(output.fileno())
+    except Exception:
+        try:
+            os.unlink(OUTPUT_FILE)
+        except FileNotFoundError:
+            pass
+        raise
+
+    print("result_written_to_output_volume", flush=True)
+
+
+if __name__ == "__main__":
+    main()

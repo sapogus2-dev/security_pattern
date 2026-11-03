@@ -1,0 +1,156 @@
+import os
+from uuid import uuid4
+
+import psycopg
+from psycopg.types.json import Jsonb
+
+
+class Rejected(ValueError):
+    def __init__(self, reason, status=400):
+        super().__init__(reason)
+        self.reason = reason
+        self.status = status
+
+
+def connect_db():
+    return psycopg.connect(
+        host=os.environ["DB_HOST"],
+        port=os.environ.get("DB_PORT", "5432"),
+        dbname=os.environ["DB_NAME"],
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        connect_timeout=5,
+        options="-c statement_timeout=10000 -c lock_timeout=5000",
+    )
+
+
+def add_audit(conn, event_type, decision, reason=None,
+              job_id=None, owner_id=None):
+    event_id = str(uuid4())
+    event = {
+        "event_id": event_id,
+        "source": "job-controller",
+        "event_type": event_type,
+        "decision": decision,
+    }
+
+    if reason:
+        event["reason"] = reason
+    if job_id:
+        event["job_id"] = job_id
+    if owner_id:
+        event["owner_id"] = owner_id
+
+    conn.execute(
+        "INSERT INTO audit_outbox "
+        "(aggregate_type, aggregate_id, event_type, payload) "
+        "VALUES (%s, %s, %s, %s)",
+        (
+            "job" if job_id else "request",
+            job_id or event_id,
+            event_type,
+            Jsonb(event),
+        ),
+    )
+
+
+def record_rejection(reason, owner_id=None):
+    safe_owner = None
+    if isinstance(owner_id, str) and 0 < len(owner_id) <= 128:
+        safe_owner = owner_id
+
+    with connect_db() as conn:
+        add_audit(
+            conn,
+            event_type="admission_rejected",
+            decision="denied",
+            reason=reason,
+            owner_id=safe_owner,
+        )
+
+
+def create_job(body):
+    expected = {"owner_id", "content_type", "content"}
+    if type(body) is not dict or set(body) != expected:
+        raise Rejected("invalid_fields")
+
+    if any(type(body[key]) is not str for key in expected):
+        raise Rejected("invalid_field_type")
+
+    owner_id = body["owner_id"]
+    if not owner_id or len(owner_id) > 128:
+        raise Rejected("invalid_owner")
+
+    content_type = body["content_type"].strip().lower()
+    if content_type != "text/plain":
+        raise Rejected("unsupported_content_type", 415)
+
+    try:
+        raw = body["content"].encode("utf-8")
+    except UnicodeError as exc:
+        raise Rejected("invalid_encoding") from exc
+
+    if not raw:
+        raise Rejected("empty_object")
+
+    object_sha256 = __import__("hashlib").sha256(raw).hexdigest()
+    job_id = str(uuid4())
+
+    with connect_db() as conn:
+        rule = conn.execute(
+            "SELECT max_object_size, allowed_types "
+            "FROM processing_rules "
+            "WHERE enabled = TRUE "
+            "ORDER BY rule_id LIMIT 1"
+        ).fetchone()
+
+        if rule is None:
+            raise Rejected("no_active_processing_rule", 503)
+
+        max_size, allowed_types = rule
+
+        if content_type not in allowed_types:
+            raise Rejected("content_type_denied", 415)
+
+        if len(raw) > max_size:
+            raise Rejected("object_too_large", 413)
+
+        conn.execute(
+            "INSERT INTO jobs "
+            "(job_id, owner_id, status, object_sha256) "
+            "VALUES (%s, %s, 'result_check', %s)",
+            (job_id, owner_id, object_sha256),
+        )
+
+        add_audit(
+            conn,
+            event_type="job_admitted",
+            decision="allowed",
+            job_id=job_id,
+            owner_id=owner_id,
+        )
+
+    return {
+        "job_id": job_id,
+        "owner_id": owner_id,
+        "object_sha256": object_sha256,
+        "content": body["content"],
+    }
+
+
+def mark_job_failed(job_id, owner_id, reason):
+    with connect_db() as conn:
+        conn.execute(
+            "UPDATE jobs SET status = 'failed', "
+            "updated_at = CURRENT_TIMESTAMP "
+            "WHERE job_id = %s",
+            (job_id,),
+        )
+        add_audit(
+            conn,
+            event_type="job_start_failed",
+            decision="denied",
+            reason=reason,
+            job_id=job_id,
+            owner_id=owner_id,
+        )

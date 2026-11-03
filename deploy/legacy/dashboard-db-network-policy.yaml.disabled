@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db1-from-dashboard
+  namespace: pattern-data
+spec:
+  podSelector:
+    matchLabels:
+      app: db1-s2
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: pattern-observability
+          podSelector:
+            matchLabels:
+              app: security-dashboard
+      ports:
+        - protocol: TCP
+          port: 5432

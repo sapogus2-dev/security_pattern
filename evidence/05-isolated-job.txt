@@ -1,0 +1,5 @@
+NAME                                                  STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                      SELECTOR
+job.batch/exec-68d4654e-9cc4-4164-be99-999ab933adce   Complete   1/1           7s         2m33s   executor     python:3.12-slim-bookworm   batch.kubernetes.io/controller-uid=a890dad3-0b39-4635-ae33-a13fa88974fd
+
+NAME                                                  READY   STATUS      RESTARTS   AGE     IP           NODE   NOMINATED NODE   READINESS GATES
+pod/exec-68d4654e-9cc4-4164-be99-999ab933adce-54qpk   0/1     Completed   0          2m33s   10.42.0.17   s1     <none>           <none>
